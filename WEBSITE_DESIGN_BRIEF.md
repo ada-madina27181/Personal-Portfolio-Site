@@ -5,7 +5,7 @@
 
 ## 1. Purpose and status
 
-This is the planning source of truth for the website's visual and interaction design. It is a design brief, not website copy or implementation code. All proposed choices below require Madina's review; items identified as confirmed come directly from her instructions.
+This is the planning source of truth for the website's visual and interaction design. It is a design brief, not website copy or implementation code. Items marked approved have been confirmed by Madina; remaining proposals require her review.
 
 The website's public-facing personal text, project descriptions, and image descriptions must come from Madina. Until she supplies and approves them, use the explicit placeholders in this brief. Do not write, paraphrase, polish, shorten, or expand personal copy.
 
@@ -92,11 +92,11 @@ Contrast ratios below were calculated using the WCAG relative-luminance formula.
 
 The values are for the listed solid color pairs. Gradient overlays, transparency, image backgrounds, and additional states must be checked again against the actual rendered colors before implementation is approved.
 
-### Proposed dark palette — approval required
+### Dark palette — approved
 
-Light mode is the default. Dark mode is an optional visitor-selected mode, and the selection should be remembered. This proposed palette keeps the dark experience soft and dusk-like rather than black:
+Light mode is the default. Dark mode is an optional visitor-selected mode, and the selection should be remembered. Madina approved this soft, dusk-like palette:
 
-| Color | Proposed hex | Intended role |
+| Color | Hex | Intended role |
 |---|---|---|
 | Dusk violet | `#241C30` | Main page background |
 | Twilight violet | `#30263D` | Alternate sections and large surfaces |
@@ -108,7 +108,7 @@ Light mode is the default. Dark mode is an optional visitor-selected mode, and t
 | Peach | `#F9DFD8` | Small warm highlights |
 | Butter yellow | `#FFF0BD` | Small sparkle highlights |
 
-Proposed dark-mode contrast checks:
+Dark-mode contrast checks:
 
 | Text / foreground | Background | Contrast | Result |
 |---|---|---:|---|
@@ -121,15 +121,15 @@ Proposed dark-mode contrast checks:
 | `#CDB8EF` | `#30263D` | 7.96:1 | Pass |
 | `#3B304A` | `#CDB8EF` | 6.85:1 | Pass |
 
-These are proposed colors, not approved decisions. Check actual component states and gradient surfaces during implementation.
+The palette is approved. Check actual component states and gradient surfaces during implementation.
 
-## 5. Typography proposal — approval required
+## 5. Typography — approved
 
-**Proposed pairing:** **DM Serif Display** for display headings and Madina's name, paired with **Nunito** for navigation, body text, labels, and controls.
+Use **DM Serif Display** for display headings and Madina's name, paired with **Nunito** for navigation, body text, labels, and controls.
 
-The serif provides a graceful, distinctive focal point; the rounded sans-serif balances it with a friendly and readable interface. This is a proposal, not a final font selection.
+The serif provides a graceful, distinctive focal point; the rounded sans-serif balances it with a friendly and readable interface. Madina approved this pairing and the type scale below.
 
-### Proposed type scale
+### Approved type scale
 
 Sizes are responsive targets and can scale smoothly between breakpoints:
 
@@ -153,7 +153,7 @@ Keep body text comfortably readable, avoid long lines, and do not reduce importa
 - Include a clearly labelled light/dark mode toggle. Start in light mode and remember the visitor's explicit selection.
 - On small screens, collapse navigation behind a clearly named menu button. The menu should open and close predictably, be keyboard operable, and expose its expanded/collapsed state to assistive technology.
 - Keep focus visible and maintain a usable tap target (at least 44 by 44 CSS pixels is the design target).
-- Proposed behavior: a compact sticky header on scroll, without covering anchored headings. Confirm before implementation.
+- Approved behavior: a compact sticky header on scroll, without covering anchored headings.
 
 ### Footer
 
@@ -187,7 +187,10 @@ Keep body text comfortably readable, avoid long lines, and do not reduce importa
 
 - Show exactly three cards, one each for **Logic Gates**, **Hour of AI**, and **Robotics**.
 - Each card includes the confirmed project title, `[PROJECT DESCRIPTION TO BE PROVIDED BY MADINA]`, and a real project photo or screenshot supplied by Madina.
-- Proposed course labels are **Project 1**, **Project 2**, and **Project 3**. The mapping from labels to project titles requires Madina's confirmation; do not assume an order-based mapping.
+- Approved course-label mapping:
+  - **Project 1:** Logic Gates
+  - **Project 2:** Hour of AI
+  - **Project 3:** Robotics
 - Use a consistent card system and image ratio, with a clear title hierarchy and keyboard-visible link or detail action.
 - Do not invent project methods, technologies, outcomes, or descriptions.
 
@@ -231,7 +234,8 @@ Use `[TEXT TO BE PROVIDED BY MADINA]` for all not-yet-supplied descriptions. Eac
 - When a visitor opens a star, mark it discovered and brighten it. Connect discovered stars with subtle lines.
 - Show progress with a text and visual count, for example a neutral functional label format: **Stars discovered: [COUNT] of [TOTAL]**.
 - Once all stars have been discovered, offer a small visual completion moment such as a gentle constellation glow or a brief sparkle. Do not use sound, forced waits, or flashing.
-- Proposed additional mechanic: let visitors choose any star in any order, with a subtle visual cue for undiscovered entries. Avoid timers, scores, locked content, or pressure to complete.
+- Approved interaction: let visitors choose any star in any order, with a subtle visual cue for undiscovered entries. Avoid timers, scores, locked content, or pressure to complete.
+- Every clickable star must have a clearly visible outline or text label in both light and dark themes. Do not rely on muted lilac alone for visibility or interactivity. Use a contrast-checked outline (for example, `#554568` on light surfaces and `#CDB8EF` on dark surfaces) or a persistent text label; maintain a separate visible keyboard-focus indicator.
 - Keep the panels usable without relying on motion or color alone. Discovery state must be communicated in text or with a non-color visual cue as well.
 
 ### Input, motion, and data model
@@ -254,7 +258,7 @@ Use `[TEXT TO BE PROVIDED BY MADINA]` for all not-yet-supplied descriptions. Eac
 
 ### Responsive layout
 
-Proposed breakpoints for design planning; exact values can be adjusted during implementation:
+Approved responsive breakpoints for design planning:
 
 | Range | Layout behavior |
 |---|---|
@@ -349,26 +353,21 @@ These are naming examples only, not requests to create files or folders. The tec
 
 ## 12. Decisions and information for Madina's review
 
-### Proposed decisions requiring approval
+### Approved decisions
 
 - Typography: DM Serif Display with Nunito and the proposed type scale.
-- Dark mode: the proposed dusk-violet palette and its application to backgrounds, text, controls, and accents.
-- Navigation: compact sticky header behavior and mobile menu interaction.
-- Button, card, hover, focus, and image treatments described in the visual system.
-- Constellation details: free star-discovery order, progress count, discovered-star lines, dim-state treatment, and completion celebration.
-- Responsive breakpoints and photo preparation targets.
-- The proposed course labels **Project 1**, **Project 2**, and **Project 3**, including their mapping to the three fixed project titles.
-- Proposed image naming convention.
+- Dark mode: the dusk-violet palette and its application to backgrounds, text, controls, and accents.
+- Navigation: compact sticky header and mobile menu behavior.
+- Constellation: free star-discovery order, progress count, lines between discovered stars, dim state, and gentle completion moment.
+- Clickable stars: a clearly visible outline or text label in both themes; muted lilac alone is not sufficient.
+- Responsive breakpoints, photo preparation targets, and image naming convention.
+- Project labels: **Project 1 = Logic Gates**, **Project 2 = Hour of AI**, **Project 3 = Robotics**.
 
-### Questions and content still needed
+### Content still needed
 
-1. Do you approve the proposed font pairing, or do you prefer Playfair Display or another serif/sans-serif combination?
-2. Do you approve the proposed dark palette?
-3. Do you approve the constellation interaction details, or would you like any discovery, progress, or completion behavior changed?
-4. Which project corresponds to each course label: Project 1, Project 2, and Project 3?
-5. Which genuine photos do you plan to provide for the home hero, About Me, each project, and each constellation star?
-6. Which public contact details and social links should appear, if any?
-7. Please provide approved public-facing text, project descriptions, photo alt text, and any confirmed dates when ready.
+1. Which genuine photos do you plan to provide for the home hero, About Me, each project, and each constellation star?
+2. Which public contact details and social links should appear, if any?
+3. Please provide approved public-facing text, project descriptions, photo alt text, and any confirmed dates when ready. Keep the existing placeholders until then.
 
 ## 13. Scope boundary
 
