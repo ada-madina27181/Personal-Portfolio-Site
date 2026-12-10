@@ -204,76 +204,57 @@ Keep body text comfortably readable, avoid long lines, and do not reduce importa
 
 ## 8. Interactive resume: “A LITTLE UNIVERSE OF ME”
 
-### Purpose, placement, and zones
+The earlier six-zone constellation plan is superseded by this five-world game. The game stays inside the existing About Me section; it does not create a Resume page or navigation item. The four main navigation items remain **Home**, **About Me**, **Projects**, and **Contact**. Only the universe section and its temporary placeholder are changed.
 
-- Keep **A LITTLE UNIVERSE OF ME** embedded in About Me, not in its own main navigation section or page.
-- Make it a small, genuinely playable top-down orb-exploration game, not a set of clickable resume cards.
-- Use six separate zones, all represented in a calm central hub and available in any order:
-  1. **Education**
-  2. **Achievements**
-  3. **Experiences**
-  4. **Volunteering Journey**
-  5. **Skills**
-  6. **Dreams and Aspirations**
-- Keep the zones open, calm, and cosmic rather than maze-like. Use few soft barriers; the orb slides along them and must never become stuck. Hints are available throughout so visitors can continue without frustration.
-- **Student Success Community** and **Speak Up** must be prominent discoveries. Their data entries use a `featured` flag that gives the related star a slightly larger or more distinctive treatment. Their exact content and placement remain subject to Madina's approved information.
+### Five worlds and challenges
 
-### Minimum-version gameplay
+All five worlds are visible and reachable from the central hub in any order:
 
-- A visitor guides a softly glowing butter-yellow and lilac orb from the hub into a zone, explores its open space, and collects four-pointed star discoveries by moving into them. Collecting a star opens its discovery panel; closing the panel returns the visitor to play.
-- Keep all six zones available from the beginning. Empty zones remain present with a clearly marked placeholder discovery star, so each zone can be explored before personal content is supplied. A zone counts as explored when all its discovery stars (or its placeholder star) have been collected.
-- Provide **Explore without playing** within the game area at all times. It gives immediate access to every discovery without changing the player's collected-star progress.
-- Include a visible **Start over** control and a progress counter, for example **Stars collected: [COUNT] of [TOTAL]**. Store progress in `localStorage` using only the IDs of collected stars. **Start over** clears those saved IDs.
-- On collection, show a short, soft sparkle. When all six zones are explored, connect the constellation and let it glow gently. Do not add timers, scores, failure states, or punishment.
-- Use a light lilac cosmic sky by default, with a softly glowing lilac and butter-yellow orb, a gentle trail, four-pointed star collectibles, and soft nebula-like gradients. Dark mode uses the approved deeper dusky-violet palette with the same visual language.
-- Build game visuals with CSS, Canvas, or SVG. Do not use downloaded, stock, or generated images for the game atmosphere.
+1. **Education Kingdom** — order the three education milestones.
+2. **Experience World** — coordinate responsibilities with their program or arrange a simple schedule.
+3. **Helping Hands Island** — complete a short volunteer or event setup mission.
+4. **Innovation Lab** — complete separate **Logic Gates**, **Hour of AI**, and **Robotics** activities.
+5. **Skills Galaxy** — match skills to neutral situations.
 
-### Controls and accessibility
+Each world has its own landscape, a playable challenge, a discovery panel with approved data, collectibles, and a completion badge. Challenges are short, non-timed, non-punishing, and include a hint. There is no failure state. XP, quest progress, explored-world progress, NPC prompts, animation feedback, and a final five-world constellation join the exploration flow. When all five worlds are explored, show the exact text: **You've explored my journey. But this is only the beginning.**
 
-- Design primarily for desktop and laptop, with one responsive implementation for desktop, tablet, and phone.
-- Support keyboard movement and mouse click/drag guidance on desktop. On touch screens, visitors can drag the orb or tap to guide it.
-- Keep all game controls keyboard accessible, labeled for screen readers, and visibly focused. Announce the current zone, collected stars, hints, and newly opened discoveries to assistive technology.
-- Keep a visible **Hint** control available in every zone. Hints can direct the visitor toward the next uncollected star.
-- Respect `prefers-reduced-motion` without removing gameplay: use a still scene, step-by-step orb movement, and non-animated discovery feedback. Do not rely on color or motion alone to communicate progress.
-- Keep text and controls on readable surfaces and check final contrast and keyboard focus in both themes.
+### Engine, controls, and accessibility
 
-### Data-driven discoveries and placeholders
+- Use plain HTML, CSS, and JavaScript with Canvas or SVG and `requestAnimationFrame`. Do not add frameworks, engines, libraries, build steps, generated art, or downloaded game imagery. Draw scenery and the animated character with code.
+- The start screen shows **A Little Universe of Me**, **Every star tells a part of my journey.**, **Start Journey**, **Quick Resume**, and neutral instructions. When progress exists, also show **Continue** and **New Journey**. Keep **Quick Resume** available from the start screen and while playing.
+- Support WASD/arrow movement, Space/E interaction, Escape pause, and a touch joystick or drag control with an interact button. Prevent page scrolling while the game canvas has keyboard focus.
+- Include collision and boundaries, a following camera for larger maps, proximity prompts, resize/high-DPI handling, quest tracker, collectible/progress display, pause/restart, and working controls.
+- Keep panels keyboard-operable and restore focus to the control that opened them. Announce zone changes, collected items, hints, and panels to screen readers. Use visible focus, readable text, and contrast in both themes.
+- Respect `prefers-reduced-motion` with reduced animation and discrete movement while keeping controls and information usable.
+- Pause the animation loop when the document is hidden. Use the approved light and dark theme variables and the site fonts.
 
-- Keep zone and discovery content data-driven. A discovery record includes a stable ID, zone, content fields, and optional `featured` status. Adding a discovery to an existing zone must require a data entry only, not a game-code change.
-- Place stars automatically within each zone, for example along a gentle curve. Adding a discovery must not require coordinates. Optional manual positions may be supported for later tuning, but are never required.
-- Use clearly marked placeholders for every unapproved field:
-  - `[TITLE TO BE PROVIDED BY MADINA]`
-  - `[DESCRIPTION TO BE PROVIDED BY MADINA]`
-  - `[CAPTION TO BE PROVIDED BY MADINA]`
-  - `[PHOTO TO BE PROVIDED BY MADINA]`
-  - `[ALT TEXT TO BE PROVIDED BY MADINA]`
-- Empty zones keep their placeholders. Do not invent biography, titles, descriptions, captions, hidden-star messages, dates, or photo alt text.
-- Use only genuine photos supplied and approved by Madina. A missing photo stays a neutral placeholder.
+### Data, photos, and persistence
 
-### Optional later stage: hidden stars, challenges, and rewards
+- Keep all personal facts in the existing topic data files where applicable. Use stable IDs and `zone` values `education`, `experience`, `volunteering`, `skills`, `projects`, or `dreams`. Keep world definitions, discovery references, challenge definitions, collectible item IDs, and photo slots in small topic-organized data files loaded with plain script tags.
+- Quick Resume reads the same data as the game and shows all five worlds' approved information without requiring play or progress. A missing photo is a neutral placeholder, not a broken image. Each reserved photo slot has a planned `src` and `[ALT TEXT TO BE PROVIDED BY MADINA]`; do not create image files until Madina supplies them.
+- Reserved image names: `resume-education-01.jpg`; `resume-experience-ssc-01.jpg`, `resume-experience-speak-up-01.jpg`, `resume-experience-tutoring-01.jpg`; `resume-volunteering-olympiad-01.jpg`, `resume-volunteering-marathon-01.jpg`, `resume-volunteering-riib-01.jpg`, `resume-volunteering-birge-addim-01.jpg`; `resume-projects-logic-gates-01.jpg`, `resume-projects-hour-of-ai-01.jpg`, and `resume-projects-robotics-01.jpg`.
+- Save only explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs in `localStorage`; never save personal content. If storage is unavailable, the game remains usable in memory. Provide **Continue**, **New Journey**, and **Reset Progress** when applicable.
+- Project videos and any future project photos remain in the game data as media references/slots. Do not change the Projects page as part of this game.
+- Do not write, invent, rephrase, or polish public-facing personal text. Use only Madina's provided facts and approved data; alt text remains a placeholder until she supplies it.
 
-- Do not include hidden stars or extra challenges in the minimum version.
-- In one separately approved optional stage, add one hidden star per zone. Hints remain available; finding all six hidden stars reveals a small visual bonus, such as a second constellation pattern that connects and glows softly.
-- A gentle, non-timed route variation may provide a small challenge in each zone. It must not add failure, punishment, or block access to required discoveries.
-- Any hidden-star message or other public text remains `[HIDDEN STAR MESSAGE TO BE PROVIDED BY MADINA]` until Madina supplies and approves it.
+### Approved implementation milestones
 
-### Planned stages and prerequisites
+1. **Engine and shell:** start screen; canvas loop; keyboard/touch input; animated player; collision and camera; pause menu; save-system and quest-tracker skeletons; empty hub with five gates; complete data-driven Quick Resume; zone/discovery/challenge/photo-slot data structure. Update this brief and `DEVELOPMENT_GUIDELINES.md`.
+2. **Hub visual identity and World 1:** complete Education Kingdom and its milestone-order challenge.
+3. **World 2:** complete Experience World.
+4. **World 3:** complete Helping Hands Island, volunteering gallery, and lightbox.
+5. **World 4:** complete Innovation Lab and the three project challenges.
+6. **World 5 and finish:** complete Skills Galaxy, XP, badges, final scene, progress saving, mobile and accessibility/reduced-motion passes, and full-flow tests.
 
-1. **Design brief:** Madina reviews and approves this plan. No personal content is needed.
-2. **Minimum playable game:** This comes only after the Projects page and About Me content stages, and only after Madina explicitly approves starting the game. Use placeholders wherever approved content is not yet available.
-3. **Discovery content:** Before adding real entries, Madina provides the exact approved title, description, caption, photo (if any), and alt text for each discovery, and confirms which entries are featured.
-4. **Testing and tuning:** Madina reviews desktop, touch, keyboard, screen-reader, and reduced-motion behavior and provides feedback. No new personal text is needed.
-5. **Optional hidden-star stage:** This requires separate approval before implementation; Madina may also supply any approved hidden-star messages or assets.
-
-This brief records design intent only. It does not authorize game implementation or create a data file.
+After each milestone, stop for Madina's review and wait for **continue** before starting the next one. Do not commit or push.
 
 ## 9. Motion, responsive behavior, and accessibility
 
 ### Motion
 
 - Allow creative, immersive motion and interactive effects while keeping the experience elegant, professional, and coherent rather than chaotic or distracting.
-- In the game, keep the orb's trail, star-collection sparkle, and all-zone completion glow soft and brief. Avoid flashing or effects that obscure content.
-- Follow `prefers-reduced-motion`; preserve game interaction with a still scene, step-by-step movement, and non-animated feedback.
+- Keep the character's movement, collectible feedback, and final five-world constellation gentle and brief. Avoid flashing or effects that obscure content.
+- Follow `prefers-reduced-motion`; reduce animation, use discrete movement, and preserve game interaction.
 - Use hover effects as an enhancement only. Touch and keyboard states must remain clear.
 
 ### Responsive layout
@@ -282,13 +263,13 @@ Approved responsive breakpoints for design planning:
 
 | Range | Layout behavior |
 |---|---|
-| Below 640 px | Single-column layouts, compact menu, stacked hero, full-width or near-full-width cards, constellation panels optimized for touch |
+| Below 640 px | Single-column layouts, compact menu, stacked hero, full-width or near-full-width cards, game panels and touch controls optimized for touch |
 | 640–767 px | Flexible two-column layouts where content allows; keep navigation compact and cards comfortably sized |
 | 768–1023 px | Tablet layouts with balanced two-column sections and reduced outer spacing |
-| 1024–1279 px | Desktop compositions, multi-column cards where appropriate, wider constellation layout |
+| 1024–1279 px | Desktop compositions, multi-column cards where appropriate, wider game canvas and panels |
 | 1280 px and above | Constrain text and content widths; use added space for breathing room, not oversized text or stretched paragraphs |
 
-Prevent horizontal scrolling, preserve image subjects when cropping, and test the constellation interactions at narrow widths.
+Prevent horizontal scrolling, preserve image subjects when cropping, and test the game controls and panels at narrow widths.
 
 ### Accessibility
 
@@ -297,7 +278,7 @@ Prevent horizontal scrolling, preserve image subjects when cropping, and test th
 - Use semantic headings and controls, logical focus order, keyboard access, and descriptive accessible names.
 - Give every informative photograph Madina-approved alt text using a placeholder template until provided: `[ALT TEXT TO BE PROVIDED BY MADINA]`. Use empty alt text only for purely decorative images.
 - Keep text readable at browser zoom and avoid conveying status through color alone.
-- Ensure menus, lightboxes, expandable cards, form controls, and constellation panels can be used without a pointer.
+- Ensure menus, lightboxes, expandable cards, form controls, game controls, and discovery panels can be used without a pointer.
 
 ## 10. Photography and image organization
 
@@ -323,9 +304,25 @@ Use only genuine photographs or screenshots supplied and approved by Madina. Do 
 ### Project video checklist
 
 - Embed the YouTube videos supplied by Madina for **Logic Gates**, **Hour of AI**, and **Robotics**, with a direct YouTube link as a fallback.
-- Use privacy-enhanced YouTube embeds and lazy loading. Do not add project photos or screenshots.
+- Use privacy-enhanced YouTube embeds and lazy loading on Projects. The game may reference those videos and reserve project-photo slots without changing the Projects page.
 
-### Photo checklist for every constellation star
+### Five-world game photo slots
+
+Reserve these names for Madina-supplied photos. Until a photo and approved alt text are supplied, show `[PHOTO TO BE PROVIDED BY MADINA]` in a neutral placeholder and retain `[ALT TEXT TO BE PROVIDED BY MADINA]` in the data. A supplied photo may be opened in a keyboard-operable lightbox; several photos for one entry form a gallery.
+
+- `resume-education-01.jpg`
+- `resume-experience-ssc-01.jpg`
+- `resume-experience-speak-up-01.jpg`
+- `resume-experience-tutoring-01.jpg`
+- `resume-volunteering-olympiad-01.jpg`
+- `resume-volunteering-marathon-01.jpg`
+- `resume-volunteering-riib-01.jpg`
+- `resume-volunteering-birge-addim-01.jpg`
+- `resume-projects-logic-gates-01.jpg`
+- `resume-projects-hour-of-ai-01.jpg`
+- `resume-projects-robotics-01.jpg`
+
+### Legacy photo checklist (superseded by the five-world plan)
 
 | Star | Photo(s) to prepare if available and approved | Notes |
 |---|---|---|
@@ -338,7 +335,7 @@ Use only genuine photographs or screenshots supplied and approved by Madina. Do 
 
 If a suitable photo does not exist or Madina does not want one displayed, retain the layout with a neutral, clearly marked placeholder or non-photographic decoration.
 
-### Proposed image names and organization
+### Legacy proposed image names (superseded by the five-world plan)
 
 Use predictable, descriptive filenames based on page or star, subject, and sequence. Keep filenames neutral and do not include sensitive personal information.
 
@@ -357,7 +354,7 @@ Examples:
 - `resume-skills-01.jpg`
 - `resume-dreams-01.jpg`
 
-These are naming examples only, not requests to create files or folders. The technical document will decide final storage locations, formats, and responsive image handling.
+The six-zone names above are legacy examples only. Use the reserved five-world filenames listed earlier. Do not create image files until Madina supplies the photos.
 
 ## 11. Public content and placeholder rules
 
@@ -386,12 +383,11 @@ These are naming examples only, not requests to create files or folders. The tec
 - Navigation: compact sticky header and mobile menu behavior.
 - Shared-shell refinements: a same-tab internal page transition using a lilac veil and staggered content entrance, with normal-link fallback and no animation for visitors who prefer reduced motion; a frosted, wave-edged footer with small lilac, butter-yellow, and peach four-pointed sparkles; a Home-linked monogram and **Back to Home** links on About Me, Projects, and Contact.
 - Updated global visual direction: translucent navigation pill with an active-page dot, italic **M** monogram, moon/sun theme toggle, and a layered lilac atmosphere with soft glows and stars. Keep the approved light palette as default and reserve the deeper mood for dark mode.
-- Interactive resume game: six zones, movement-guided orb exploration, automatically placed four-pointed star discoveries, persistent access to **Explore without playing**, and a data-driven content model.
-- Minimum game feedback: collected-star progress counter, **Start over** control, progress stored in `localStorage` as collected-star IDs only, a short collection sparkle, and a gentle all-zone constellation completion moment.
-- Featured discoveries: Student Success Community and Speak Up use a `featured` data flag and a slightly larger or more distinctive star.
-- Optional future game stage: one hidden star per zone and a small visual bonus for finding all six; not part of the minimum version and requires separate approval.
-- Game accessibility: mouse, keyboard, and touch controls; hints in every zone; screen-reader labels and announcements; and a playable reduced-motion mode.
-- Game visual direction: light lilac cosmic sky by default, dusky-violet dark mode, softly glowing orb and trail, four-pointed stars, and soft nebula gradients made with CSS, Canvas, or SVG.
+- Interactive resume game: five named worlds, a central hub, playable challenges, collectibles, discovery panels, an always-available Quick Resume, and a data-driven content model.
+- Game progress: explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs in `localStorage` only; work in memory when storage is unavailable.
+- Game accessibility: keyboard and touch movement, labeled controls, restored focus, screen-reader announcements, visible hints, theme contrast, and a reduced-motion mode.
+- Game visual direction: code-drawn lilac universe with a glowing animated character, soft paths, clouds, flowers, trees, and world-specific scenes; no stock, downloaded, or generated game imagery.
+- Game delivery: six user-reviewed milestones; do not proceed to a later milestone until Madina says **continue**.
 - Responsive breakpoints, photo preparation targets, and image naming convention.
 - Project labels: **Project 1 = Logic Gates**, **Project 2 = Hour of AI**, **Project 3 = Robotics**.
 
@@ -400,11 +396,11 @@ These are naming examples only, not requests to create files or folders. The tec
 1. Which genuine photos do you plan to provide for the home hero, About Me, each project, and each constellation star?
 2. Which public contact details and social links should appear, if any?
 3. Please provide approved public-facing text, project descriptions, photo alt text, and any confirmed dates when ready. Keep the existing placeholders until then.
-4. Before game content is populated, provide each discovery's exact approved title, description, caption, photo (if any), and alt text. Confirm the featured status of Student Success Community and Speak Up; keep all other missing fields as placeholders.
+4. Supply photos and approved alt text for the reserved game photo slots when ready. Keep missing images and alt text as clearly marked placeholders.
 
 ## 13. Scope boundary
 
-This document is design planning only. It does not authorize or include website code, assets, generated imagery, additional documents, configuration changes, commits, or pushes. The game must come after the Projects page and About Me content stages, and must not begin until Madina explicitly approves implementation. Optional game enhancements require separate approval.
+The six game milestones are approved as a staged implementation in the existing About Me universe section. Implement only the current milestone, then stop for Madina's review and wait for **continue**. Do not modify Home, Projects, or Contact for the game. Do not create generated or stock images, and do not commit or push.
 
 ## 14. Approved updated visual direction: dreamy lavender global look
 

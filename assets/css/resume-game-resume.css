@@ -1,0 +1,96 @@
+.resume-game__resume-section + .resume-game__resume-section {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-orbit);
+}
+
+.resume-game__resume-section > h3 {
+  margin-bottom: 0.8rem;
+  color: var(--color-nav-active);
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.45rem;
+}
+
+.resume-game__resume-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-orbit);
+  border-radius: 1rem;
+  background: var(--color-section-surface);
+}
+
+.resume-game__resume-card + .resume-game__resume-card {
+  margin-top: 0.75rem;
+}
+
+.resume-game__resume-card h4 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.resume-game__resume-meta {
+  margin: 0.2rem 0;
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.resume-game__resume-description {
+  margin: 0.55rem 0;
+}
+
+.resume-game__fact-list {
+  margin: 0.45rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.resume-game__photo-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.65rem;
+  margin-top: 0.8rem;
+}
+
+.resume-game__photo-slot {
+  display: grid;
+  min-width: 0;
+  min-height: 7rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.7rem;
+  overflow-wrap: anywhere;
+  border: 1px dashed var(--color-control-border);
+  border-radius: 0.85rem;
+  background:
+    radial-gradient(ellipse at 25% 15%, var(--color-photo-glow-warm), transparent 52%),
+    var(--color-section);
+  text-align: center;
+}
+
+.resume-game__photo-placeholder {
+  color: var(--color-nav-active);
+  font-weight: 800;
+}
+
+.resume-game__photo-filename {
+  font-size: 0.75rem;
+}
+
+.resume-game__photo {
+  display: block;
+  width: 100%;
+  max-height: 15rem;
+  border-radius: 0.65rem;
+  object-fit: cover;
+}
+
+.resume-game__video-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: 0.6rem;
+  color: var(--color-nav-active);
+  font-weight: 800;
+  text-underline-offset: 0.2em;
+}

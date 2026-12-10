@@ -5,21 +5,62 @@ window.portfolioContent.experience = [
     zone: "experience",
     title: "Student Success Community, ADA University",
     role: "Academic Program Manager",
-    period: "Assistant since September 2026, now Academic Program Manager",
-    description: "I manage the community's academic programs, including the tutoring program and Speak Up, and I handle the reporting."
+    period: "Assistant since September 2026",
+    description: "Coordinating academic program activities and supporting the learning community; handling reporting.",
+    photos: [
+      {
+        id: "resume-experience-ssc-photo-01",
+        zone: "experience",
+        src: "./assets/images/resume-experience-ssc-01.jpg",
+        alt: "[ALT TEXT TO BE PROVIDED BY MADINA]",
+        available: false
+      }
+    ]
   },
   {
     id: "speak-up",
     zone: "experience",
     title: "Speak Up",
     role: "Program Manager",
-    description: "Speak Up is a program that helps children improve their English. I am its manager and I run every part of it."
+    description: "A program of the Student Success Community that helps children improve their English. I am its manager.",
+    details: [
+      "53 accepted students",
+      "4 groups",
+      "4 tutors",
+      "Group coordination",
+      "Weekly tutor reporting",
+      "Student communication",
+      "Program organization"
+    ],
+    photos: [
+      {
+        id: "resume-experience-speak-up-photo-01",
+        zone: "experience",
+        src: "./assets/images/resume-experience-speak-up-01.jpg",
+        alt: "[ALT TEXT TO BE PROVIDED BY MADINA]",
+        available: false
+      }
+    ]
   },
   {
     id: "private-tutor-mathematics-informatics",
     zone: "experience",
     title: "Private Tutor, Mathematics and Informatics",
-    period: "2 years",
-    description: "I tutor school students in Mathematics and Informatics and prepare them for the State Examination Center (SEC) exam."
+    period: "About two years",
+    description: "I tutor school students in Mathematics and Informatics and prepare them for the State Examination Center (SEC) exam.",
+    details: [
+      "Explaining concepts",
+      "Supporting students",
+      "Adapting explanations to their needs"
+    ],
+    photos: [
+      {
+        id: "resume-experience-tutoring-photo-01",
+        zone: "experience",
+        src: "./assets/images/resume-experience-tutoring-01.jpg",
+        alt: "[ALT TEXT TO BE PROVIDED BY MADINA]",
+        available: false
+      }
+    ]
   }
 ];

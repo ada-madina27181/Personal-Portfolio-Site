@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./assets/css/components.css">
   <link rel="stylesheet" href="./assets/css/pages.css">
   <link rel="stylesheet" href="./assets/css/about.css">
+  <link rel="stylesheet" href="./assets/css/resume-game.css">
+  <link rel="stylesheet" href="./assets/css/resume-game-resume.css">
   <script defer src="./assets/js/page-transitions.js"></script>
   <script defer src="./assets/js/shared-ui.js"></script>
   <script defer src="./assets/js/ambient-motion.js"></script>
@@ -19,6 +21,19 @@
   <script defer src="./assets/data/about-values.js"></script>
   <script defer src="./assets/data/about-future.js"></script>
   <script defer src="./assets/js/about-content.js"></script>
+  <script defer src="./assets/data/education.js"></script>
+  <script defer src="./assets/data/experience.js"></script>
+  <script defer src="./assets/data/volunteering.js"></script>
+  <script defer src="./assets/data/skills.js"></script>
+  <script defer src="./assets/data/resume-projects.js"></script>
+  <script defer src="./assets/data/resume-game.js"></script>
+  <script defer src="./assets/js/resume-game/save.js"></script>
+  <script defer src="./assets/js/resume-game/input.js"></script>
+  <script defer src="./assets/js/resume-game/world.js"></script>
+  <script defer src="./assets/js/resume-game/engine.js"></script>
+  <script defer src="./assets/js/resume-game/quick-resume.js"></script>
+  <script defer src="./assets/js/resume-game/panels.js"></script>
+  <script defer src="./assets/js/resume-game/ui.js"></script>
 </head>
 <body data-page="about">
   <div id="site-header"></div>
@@ -103,7 +118,92 @@
     <section class="universe-preview content-card" aria-labelledby="universe-title">
       <p class="eyebrow">INTERACTIVE RESUME</p>
       <h2 id="universe-title">A LITTLE UNIVERSE OF ME</h2>
-      <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
+      <div class="resume-game" data-resume-game>
+        <section class="resume-game__start" data-game-screen="start" aria-labelledby="resume-game-title">
+          <h3 id="resume-game-title">A Little Universe of Me</h3>
+          <p class="resume-game__subtitle">Every star tells a part of my journey.</p>
+          <p class="resume-game__instructions" id="resume-game-instructions">
+            Use WASD or arrow keys to move. With reduced motion, press a direction for one step. Press Space or E near a gate to interact. Press Escape to pause. On touch screens, drag the joystick and tap Interact.
+          </p>
+          <div class="resume-game__start-actions">
+            <button class="button button--primary" type="button" data-game-action="start">Start Journey</button>
+            <button class="button button--secondary" type="button" data-game-action="continue" hidden>Continue</button>
+            <button class="button button--secondary" type="button" data-game-action="new-journey" hidden>New Journey</button>
+            <button class="button button--secondary" type="button" data-game-action="quick-resume">Quick Resume</button>
+            <button class="button button--secondary" type="button" data-game-action="reset" hidden>Reset Progress</button>
+          </div>
+          <p class="resume-game__storage-status" data-game-storage-status role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="resume-game__play" data-game-screen="play" aria-label="Game hub" hidden>
+          <div class="resume-game__hud">
+            <div class="resume-game__quest">
+              <p class="resume-game__eyebrow">Quest tracker</p>
+              <p data-game-quest>Walk to a gate and press E or Space when close.</p>
+            </div>
+            <p class="resume-game__progress">Worlds explored: <span data-game-world-count>0</span> of 5</p>
+          </div>
+          <div class="resume-game__toolbar" aria-label="Game controls">
+            <button class="button button--secondary" type="button" data-game-action="quick-resume">Quick Resume</button>
+            <button class="button button--secondary" type="button" data-game-action="hint">Hint</button>
+            <button class="button button--secondary" type="button" data-game-action="pause">Pause</button>
+          </div>
+          <div class="resume-game__surface">
+            <canvas
+              class="resume-game__canvas"
+              data-game-canvas
+              tabindex="0"
+              aria-describedby="resume-game-instructions resume-game-gates"
+              aria-label="Interactive hub map"
+            >Interactive hub map. Use WASD or arrow keys to move between the five gates.</canvas>
+            <ul class="resume-game__screen-reader-list" id="resume-game-gates">
+              <li>Education Kingdom</li>
+              <li>Experience World</li>
+              <li>Helping Hands Island</li>
+              <li>Innovation Lab</li>
+              <li>Skills Galaxy</li>
+            </ul>
+          </div>
+          <div class="resume-game__touch-controls">
+            <div class="resume-game__joystick" data-game-joystick role="group" aria-label="Touch movement control">
+              <span class="resume-game__joystick-ring" aria-hidden="true"></span>
+              <span class="resume-game__joystick-thumb" data-game-joystick-thumb aria-hidden="true"></span>
+            </div>
+            <button class="resume-game__touch-interact" type="button" data-game-action="interact">Interact</button>
+          </div>
+          <p class="resume-game__hint-status" data-game-live-status role="status" aria-live="polite"></p>
+        </section>
+
+        <dialog class="resume-game__dialog" data-game-dialog="pause" aria-labelledby="resume-pause-title">
+          <div class="resume-game__dialog-header">
+            <h3 id="resume-pause-title">Paused</h3>
+            <button class="resume-game__close" type="button" data-game-action="close-pause">Close</button>
+          </div>
+          <div class="resume-game__dialog-actions">
+            <button class="button button--primary" type="button" data-game-action="resume">Resume</button>
+            <button class="button button--secondary" type="button" data-game-action="quick-resume">Quick Resume</button>
+            <button class="button button--secondary" type="button" data-game-action="restart">Restart at Hub</button>
+            <button class="button button--secondary" type="button" data-game-action="new-journey">New Journey</button>
+            <button class="button button--secondary" type="button" data-game-action="reset">Reset Progress</button>
+          </div>
+        </dialog>
+
+        <dialog class="resume-game__dialog" data-game-dialog="quick-resume" aria-labelledby="quick-resume-title">
+          <div class="resume-game__dialog-header">
+            <h3 id="quick-resume-title">Quick Resume</h3>
+            <button class="resume-game__close" type="button" data-game-action="close-quick-resume">Close</button>
+          </div>
+          <div class="resume-game__quick-content" data-quick-resume-content></div>
+        </dialog>
+
+        <dialog class="resume-game__dialog" data-game-dialog="gate" aria-labelledby="resume-gate-title">
+          <div class="resume-game__dialog-header">
+            <h3 id="resume-gate-title" data-game-gate-title></h3>
+            <button class="resume-game__close" type="button" data-game-action="close-gate">Close</button>
+          </div>
+          <p>This world will open in a later milestone.</p>
+        </dialog>
+      </div>
     </section>
   </main>
   <div id="site-footer"></div>

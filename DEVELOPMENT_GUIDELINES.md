@@ -5,9 +5,9 @@
 
 ## 1. Purpose and status
 
-This document is the technical planning rulebook for future development. It contains rules and proposals, not website code. The approved requirements from `PERSONAL_PROFILE.md` and `WEBSITE_DESIGN_BRIEF.md` are binding. Any new proposal identified below requires Madina's approval before implementation.
+This document is the technical rulebook for the static portfolio. The approved requirements from `PERSONAL_PROFILE.md` and `WEBSITE_DESIGN_BRIEF.md` are binding. The six A LITTLE UNIVERSE OF ME milestones are approved for staged implementation; after each milestone, stop for Madina's review and wait for **continue** before proceeding.
 
-The website is a static portfolio intended for GitHub Pages. This document does not authorize implementation, README changes, configuration changes, dependency installation, commits, or pushes.
+The website is a static portfolio intended for GitHub Pages. This document does not authorize README changes, configuration changes, dependency installation, commits, or pushes.
 
 ## 2. Binding course and project requirements
 
@@ -26,7 +26,7 @@ Future work must support these course requirements:
 - A complete, genuine AI development conversation exported to Markdown.
 - The optional bonus: an original, interactive, gamified resume, **A LITTLE UNIVERSE OF ME**, embedded in About Me.
 
-The four main navigation sections are **Home**, **About Me**, **Projects**, and **Contact**. Do not make separate Skills or Resume pages. Light mode, the approved dark palette, typography, sticky header, mobile menu, responsive breakpoints, photo naming convention, and constellation interactions are already approved in the design brief.
+The four main navigation sections are **Home**, **About Me**, **Projects**, and **Contact**. Do not make separate Skills or Resume pages. Light mode, the approved dark palette, typography, sticky header, mobile menu, responsive breakpoints, photo naming convention, and five-world resume game are approved in the design brief.
 
 ## 3. Technology choices — approved
 
@@ -72,12 +72,22 @@ Keep the four HTML pages at the repository root so GitHub Pages can find `index.
       themes.css
       pages.css
       about.css
+      resume-game.css
+      resume-game-resume.css
     js/
       shared-ui.js
       theme.js
       projects.js
       resume.js
       gallery.js
+      resume-game/
+        input.js
+        save.js
+        world.js
+        engine.js
+        quick-resume.js
+        panels.js
+        ui.js
     data/
       home.js
       about-story.js
@@ -89,6 +99,8 @@ Keep the four HTML pages at the repository root so GitHub Pages can find `index.
       volunteering.js
       skills.js
       vision.js
+      resume-game.js
+      resume-projects.js
     fonts/
     images/
     icons/
@@ -132,7 +144,7 @@ In simple terms: the page files stay easy to find at the top level, and the `ass
 
 ### JavaScript
 
-- Give each script one clear job: shared header/footer and menu (`shared-ui.js`), theme (`theme.js`), projects (`projects.js`), constellation/resume (`resume.js`), and optionally photo gallery/lightbox (`gallery.js`).
+- Give each script one clear job: shared header/footer (`shared-ui.js`), theme (`theme.js`), Projects videos, and the resume-game modules for input, save state, world drawing, engine/loop, Quick Resume, and interface.
 - Keep form delivery in ordinary HTML until a provider is separately approved; do not create a form-service script preemptively.
 - Keep behavior progressively enhanced: essential navigation and content should remain available if a nonessential animation or interaction fails.
 - Avoid inline event handlers and avoid putting content strings inside layout/interaction files.
@@ -180,9 +192,12 @@ These are field descriptions, not real entries. Descriptions, dates, alt text, a
 | Vision | Stable `id`; `zone: "dreams"`; approved text. |
 | Photo | Stable `id`; `zone` from the approved list; relative file path using the design-brief naming convention; Madina-approved alt text or decorative flag; optional approved caption; optional gallery/group ID. |
 | Project | Stable `id`; `zone: "projects"`; exact approved title; approved course label; approved description; YouTube video URL; optional ordering value. Only Logic Gates, Hour of AI, and Robotics are allowed. |
-| Constellation star | Stable `id`; `zone` from the approved list; approved dimension label; related experience/project/photo record IDs as appropriate; display order if needed. The six dimensions are Education, Achievements, Experiences, Volunteering Journey, Skills, and Dreams and Aspirations. |
+| World | Stable `id`; exact world title; one `zone` from the approved list; referenced discovery and challenge IDs; display order. |
+| Discovery | Stable `id`; `zone`; a reference to its topic record; optional photo-slot IDs; no duplicate personal copy. |
+| Challenge | Stable `id`; world ID; challenge type and task data; completion badge ID; neutral UI instructions only. |
+| Photo slot | Stable `id`; `zone`; planned relative `src`; `[ALT TEXT TO BE PROVIDED BY MADINA]`; availability state; optional gallery ID. |
 
-Use stable IDs so photos and records can be linked even if their display order changes. Keep discovery state separate from content data. Store only the IDs of discovered stars in `localStorage`; do not store personal data with this progress.
+Use stable IDs so photos, discoveries, challenges, badges, and topic records can be linked even if their display order changes. Keep discovery state separate from content data. Save only explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs in `localStorage`; never store personal content.
 
 ### How to add a new experience
 
@@ -209,21 +224,18 @@ If a sample is needed before real content exists, use only a clearly marked fake
 
 ## 7. Interactive resume: technical approach
 
-Keep **A LITTLE UNIVERSE OF ME** within About Me. Implement the constellation, progress state, panels, and lightbox as separate responsibilities that use the shared content data.
+Keep **A LITTLE UNIVERSE OF ME** within About Me. Implement only the current user-approved milestone, then stop for review.
 
-- `resume.js` reads the six star records, draws or lays out the star controls and connections, tracks discovered-star IDs, and updates the progress indicator.
-- Remember discovered stars between visits in `localStorage`. Store only the IDs of discovered stars for this feature; do not store names, photos, experience details, or other personal data. Keep this key separate from the light/dark theme preference.
-- Add a visible **Start over** control near the progress indicator. It clears only the saved discovered-star IDs and resets the progress display.
-- If browser storage is unavailable or reading/writing fails, keep discovery working in memory for the current visit. Do not let a storage error break the resume or the rest of the site.
-- Star activation is available by pointer, touch, and keyboard. Support Enter/Space, visible focus, and touch targets at least 44 by 44 CSS pixels where practical.
-- Every clickable star must have a clearly visible outline or persistent text label in both light and dark themes. Muted lilac alone is not enough. Keep a separate, high-contrast keyboard focus indicator.
-- Discovery must not rely on color alone: pair dim/bright states with an outline, label, icon/state marker, or text status.
-- Use a visible text progress count and an accessible status announcement when it changes. Connect discovered stars with subtle lines.
-- Activating a star opens a semantic panel/dialog with the corresponding approved content and photos. Include a clear close control. When it closes, return focus to the star that opened it.
-- If a panel contains multiple photos, `gallery.js` handles the gallery/lightbox consistently. The lightbox must have a close control, keyboard operation, visible focus, and a way to return focus to the opening thumbnail.
-- Provide a list-based alternative to the constellation that reaches every dimension and all the same content. The constellation must not be the only route to information.
-- Keep the approved free-discovery order, progress count, discovered-star lines, dim state, gentle completion moment, saved progress, and **Start over** control. No timers, scores, locked content, flashing, or sound.
-- Respect `prefers-reduced-motion`; disable/minimize floating, drifting, reveal, and transition effects without removing functionality or information.
+- Use plain deferred scripts under `assets/js/resume-game/`, each with one responsibility: input, save state, hub/world drawing, engine and animation loop, Quick Resume rendering, and interface controls. Share data through `window.portfolioContent`; do not use modules, `fetch()`, frameworks, or a build step.
+- Keep five world definitions, discovery references, challenge definitions, collectible item IDs, and photo slots in data files. World/discovery records use stable IDs and an approved `zone`; personal text remains in the existing topic data. Quick Resume reads those same data records and remains available from the start screen and game UI.
+- Build the shell with a code-drawn canvas, a player, central hub, five gates, responsive input, camera/collision, proximity interactions, pause controls, and a quest/progress display. Use only the approved palette and theme variables.
+- Save explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs to a key separate from the theme. Do not save names, photos, experience details, or any other personal content.
+- If browser storage is unavailable or fails, continue in memory and announce that progress will not be remembered. Reset progress clears only the game save.
+- Support WASD/arrow movement, Space/E interaction, Escape pause, and a labeled touch joystick or drag control plus an interact button. Prevent page scrolling only while the game canvas has keyboard focus.
+- Make controls keyboard-operable with visible focus. Use semantic dialogs/panels; restore focus to the opening control; announce world changes, collected items, hints, and opened panels. Keep Quick Resume usable without play.
+- Render missing photo slots as neutral placeholders without requesting unavailable files. Keep the approved alt-text placeholder until Madina supplies exact alt text.
+- Pause the `requestAnimationFrame` loop when the tab is hidden. Handle canvas resize and high-DPI rendering. Respect `prefers-reduced-motion` with reduced animation and discrete movement.
+- Keep challenges short, intuitive, non-timed, and non-punishing; never add a fail state or lock personal information behind progress. Later worlds and challenge mechanics are implemented only in their assigned milestone.
 
 ## 8. Theme system — implementation rules
 
@@ -301,8 +313,8 @@ Before each milestone commit, Madina should review the changed pages and the dev
 - [ ] Shared navigation and footer work on every page.
 - [ ] All page links, project links, repository links, and approved social links work.
 - [ ] Light mode is the first-visit default; the dark toggle works and a selected theme is remembered.
-- [ ] Constellation discovery is remembered between visits when storage works; Start over clears only discovered-star IDs.
-- [ ] If browser storage is unavailable, the theme and constellation still work without errors.
+- [ ] Resume progress saves only world, challenge, collectible, XP, and badge state; reset clears only the game save.
+- [ ] If browser storage is unavailable, the theme and game still work without saving.
 - [ ] The chosen font loads or a readable fallback appears.
 - [ ] Mobile-width layout works at the approved breakpoints without horizontal overflow.
 - [ ] Keyboard navigation reaches every link, button, star, panel, lightbox, and form control; focus is visible.
@@ -341,7 +353,7 @@ Do not run these commands for Madina. The branch and remote name must be checked
 2. Create the basic static page shells and shared navigation/footer.
 3. Add the approved theme variables, toggle, and typography.
 4. Complete the responsive Home page with approved text and portrait.
-5. Build About Me sections and the data-driven constellation resume.
+5. Implement the six A LITTLE UNIVERSE OF ME milestones one at a time, waiting for Madina's review between milestones.
 6. Add the three approved project cards and genuine supplied images.
 7. Add the approved Contact layout and, only after approval, form delivery service.
 8. Complete accessibility, responsive, image, and browser testing.
@@ -436,7 +448,7 @@ All examples in these guidelines are explicitly fake placeholders and must never
 - **CSS:** the approved CSS file split and CSS custom properties, BEM-style class names, and approximate 250–300-line review trigger. Keep page-specific styles in one `pages.css` until separate files become genuinely useful.
 - **Fonts:** self-host licensed DM Serif Display and Nunito `.woff2` files.
 - **Images:** approved naming convention, formats, and per-file size budgets in Section 9.
-- **Constellation progress:** remember only discovered-star IDs in `localStorage`, separately from the theme preference. Provide a visible **Start over** button that clears only discovery progress. If storage is unavailable, keep the feature working in memory without storing personal data.
+- **Resume-game progress:** save only explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs in `localStorage`, separately from the theme preference. Provide **Continue**, **New Journey**, and **Reset Progress** when applicable. If storage is unavailable, keep the game working in memory without storing personal data.
 - **Form:** it is acceptable to consider a hosted form provider after a privacy review. Do not select or set up a service now, and do not publish Madina's email address.
 - **GitHub Pages:** username `ada-madina27181`; main user-site URL `https://ada-madina27181.github.io/`; repository to be renamed by Madina to `ada-madina27181.github.io`; publish the `main` branch from the repository root.
 
