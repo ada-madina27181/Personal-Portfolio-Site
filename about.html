@@ -10,37 +10,96 @@
   <link rel="stylesheet" href="./assets/css/layout.css">
   <link rel="stylesheet" href="./assets/css/components.css">
   <link rel="stylesheet" href="./assets/css/pages.css">
+  <link rel="stylesheet" href="./assets/css/about.css">
   <script defer src="./assets/js/page-transitions.js"></script>
   <script defer src="./assets/js/shared-ui.js"></script>
   <script defer src="./assets/js/ambient-motion.js"></script>
+  <script defer src="./assets/data/about-story.js"></script>
+  <script defer src="./assets/data/about-interests.js"></script>
+  <script defer src="./assets/data/about-values.js"></script>
+  <script defer src="./assets/data/about-future.js"></script>
+  <script defer src="./assets/js/about-content.js"></script>
 </head>
 <body data-page="about">
   <div id="site-header"></div>
   <main class="site-main container" id="main-content">
-    <header class="page-heading">
-      <a class="back-home-link" href="./index.html">Back to Home</a>
-      <p class="eyebrow">ABOUT ME</p>
-      <h1>About Me</h1>
-      <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
+    <header class="about-masthead">
+      <span class="about-masthead__rule" aria-hidden="true"></span>
+      <h1 id="about-title">About Me</h1>
+      <span class="about-masthead__sparkle" aria-hidden="true">✦</span>
+      <span class="about-masthead__rule" aria-hidden="true"></span>
     </header>
-    <div class="content-grid">
-      <section class="content-card">
-        <h2>Education</h2>
-        <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
+    <section class="about-introduction content-grid" aria-labelledby="about-title">
+      <div class="about-introduction__visual">
+        <figure class="about-polaroid">
+          <div class="about-polaroid__photo">
+            <img
+              class="about-polaroid__image"
+              data-about-portrait
+              width="768"
+              height="1025"
+              loading="eager"
+              decoding="async"
+              alt=""
+            >
+            <span class="about-polaroid__fallback" data-about-portrait-fallback hidden aria-hidden="true"></span>
+          </div>
+          <svg class="about-polaroid__ribbon" viewBox="0 0 76 64" aria-hidden="true" focusable="false">
+            <path d="M37 23C20 4 4 12 10 23c5 9 19 8 27 1 2-15 22-25 29-15 6 9-10 18-27 14m-2 1C28 36 17 48 10 60m27-36c8 11 16 17 27 21m-27-21 2 19" />
+          </svg>
+        </figure>
+        <svg class="about-introduction__doodle about-introduction__doodle--heart" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 34S5 25 5 14a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 11-11 18-11 20Z" />
+        </svg>
+        <svg class="about-introduction__doodle about-introduction__doodle--star" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="m20 3 4.5 12.5L37 20l-12.5 4.5L20 37l-4.5-12.5L3 20l12.5-4.5L20 3Z" />
+        </svg>
+      </div>
+      <div class="about-introduction__copy">
+        <p data-about-introduction></p>
+        <span class="about-introduction__underline" aria-hidden="true"></span>
+      </div>
+    </section>
+    <div class="about-feature-grid content-grid">
+      <section class="content-card about-drive" data-about-section="drive" aria-labelledby="about-drive-heading">
+        <div class="about-drive__heading">
+          <span class="about-drive__icon-wrap" data-about-icon aria-hidden="true"></span>
+          <h2 id="about-drive-heading" data-about-heading></h2>
+        </div>
+        <p data-about-copy></p>
+        <span class="about-drive__arrow" aria-hidden="true"></span>
       </section>
-      <section class="content-card">
-        <h2>Experiences</h2>
-        <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
-      </section>
-      <section class="content-card">
-        <h2>Volunteering Journey</h2>
-        <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
-      </section>
-      <section class="content-card">
-        <h2>Skills and Interests</h2>
-        <p class="text-placeholder">[TEXT TO BE PROVIDED BY MADINA]</p>
+      <section class="content-card about-interests" data-about-section="interests" aria-labelledby="about-interests-heading">
+        <div class="about-interests__heading">
+          <span class="about-interests__icon-wrap" data-about-icon aria-hidden="true"></span>
+          <h2 id="about-interests-heading" data-about-heading></h2>
+        </div>
+        <p class="about-interests__copy" data-about-copy></p>
+        <ul class="about-interests__list" data-about-interest-list></ul>
       </section>
     </div>
+    <section class="content-card about-values" data-about-section="values" aria-labelledby="about-values-heading">
+      <div class="about-values__heading">
+        <svg class="about-values__doodle" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 34S5 25 5 14a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 11-11 18-11 20Z" />
+        </svg>
+        <h2 id="about-values-heading" data-about-heading></h2>
+      </div>
+      <ul class="about-values__list" data-about-value-list></ul>
+    </section>
+    <section class="content-card about-future" data-about-section="future" aria-labelledby="about-future-heading">
+      <div class="about-future__heading">
+        <span class="about-future__icon-wrap" data-about-icon aria-hidden="true"></span>
+        <h2 id="about-future-heading" data-about-heading></h2>
+      </div>
+      <div class="about-future__body">
+        <p class="about-future__copy" data-about-copy></p>
+        <blockquote class="about-future__highlight" data-about-highlight></blockquote>
+      </div>
+      <svg class="about-future__doodle" viewBox="0 0 80 38" aria-hidden="true" focusable="false">
+        <path d="M3 29c18-21 45-28 74-23M15 35c17-15 38-20 58-19" />
+      </svg>
+    </section>
     <section class="universe-preview content-card" aria-labelledby="universe-title">
       <p class="eyebrow">INTERACTIVE RESUME</p>
       <h2 id="universe-title">A LITTLE UNIVERSE OF ME</h2>

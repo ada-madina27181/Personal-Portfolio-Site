@@ -71,6 +71,7 @@ Keep the four HTML pages at the repository root so GitHub Pages can find `index.
       components.css
       themes.css
       pages.css
+      about.css
     js/
       shared-ui.js
       theme.js
@@ -78,7 +79,16 @@ Keep the four HTML pages at the repository root so GitHub Pages can find `index.
       resume.js
       gallery.js
     data/
-      content.js
+      home.js
+      about-story.js
+      about-interests.js
+      about-values.js
+      about-future.js
+      education.js
+      experience.js
+      volunteering.js
+      skills.js
+      vision.js
     fonts/
     images/
     icons/
@@ -91,7 +101,7 @@ This is the approved plan, not a request to create these folders now. Empty fold
 | Root HTML files | One page per approved navigation section; `index.html` is Home. |
 | `assets/css/` | A few clearly named files: base styles, layout, reusable components, theme colors, and any small page-only rules in `pages.css`. |
 | `assets/js/` | Plain browser scripts divided by feature; the filenames describe what each script does. No bundling or build step. |
-| `assets/data/content.js` | The single editable source for structured experiences, projects, photos, and constellation entries. |
+| `assets/data/` | Small, topic-organized plain JavaScript data files, loaded before the scripts that render them. |
 | `assets/images/` | All genuine, approved photos and screenshots. The existing naming prefix indicates which page/star uses each image, so separate subfolders are not needed. |
 | `assets/icons/` | Small local SVG icons, only if needed. Avoid external icon libraries. |
 | `assets/fonts/` | Approved, licensed local font files. |
@@ -136,7 +146,7 @@ Do not copy and maintain separate versions of the navigation and footer on every
 
 **Approved approach:** each HTML page contains header/footer placeholders, and one plain `shared-ui.js` script inserts the shared semantic markup and handles the mobile menu. Use regular deferred scripts and local files; do not load partial HTML using `fetch()`. This keeps shared markup in one place without a build step or a server-only include mechanism.
 
-Load local scripts with ordinary `<script defer src="...">` tags. Load `assets/data/content.js` before the scripts that use its data. Relative file paths and regular scripts work with Live Server and GitHub Pages without compiling or bundling anything. Test both environments; direct `file://` opening is an extra smoke test, not a replacement for Live Server.
+Load local scripts with ordinary `<script defer src="...">` tags. Load each topic data file before the script that renders its data. Relative file paths and regular scripts work with Live Server and GitHub Pages without compiling or bundling anything. Test both environments; direct `file://` opening is an extra smoke test, not a replacement for Live Server.
 
 ### Comments and file length
 
@@ -149,13 +159,13 @@ Load local scripts with ordinary `<script defer src="...">` tags. Load `assets/d
 
 ### Choice and browser compatibility
 
-Keep structured content in one plain JavaScript data file, `assets/data/content.js`, which defines one clearly named content object. Load it using a normal `<script defer src="...">` tag before the scripts that read it.
+Keep content in small, plain JavaScript files under `assets/data/`, grouped by topic. Each file adds its data to the shared `window.portfolioContent` object; load the relevant topic files with normal deferred script tags before their page renderer.
 
-In simple terms, the content file is a JavaScript file containing organized data. The browser reads it like any other local script. Do not use `fetch()` to load JSON or HTML fragments, and do not require JavaScript ES-module imports. Those approaches can be restricted when a page is opened directly using a `file://` URL. Regular local scripts avoid that common limitation and work on Live Server and GitHub Pages. Use relative paths throughout.
+In simple terms, each topic has a small JavaScript file containing editable data. The browser reads it like any other local script. Do not use `fetch()` to load JSON or HTML fragments, and do not require JavaScript ES-module imports. Those approaches can be restricted when a page is opened directly using a `file://` URL. Regular local scripts avoid that common limitation and work on Live Server and GitHub Pages. Use relative paths throughout.
 
 Live Server is the recommended development environment. Confirm the same content and scripts work on GitHub Pages. Direct browser opening is an extra smoke test; do not add a backend or build step to support it.
 
-The data file contains content and references only. Page layout and interaction scripts read the data and render it into reusable templates. Adding an item should not require editing layout code. Keep only the three approved projects in the project data.
+Data files contain content and references only. Page layout and interaction scripts read the data and render it into reusable templates. Adding an item should not require editing layout code. Every game/reusable content entry has a stable `id` and a `zone` set to exactly one of `education`, `experience`, `volunteering`, `skills`, `projects`, or `dreams`. About-only narrative, interest, and values copy lives in separate `about-*.js` data files and is not game/reusable entry data, so it does not receive a zone. The About portrait and interest-card photo paths are also stored in those About data files as relative paths; they remain page-only media. Keep the existing zone-tagged education, experience, volunteering, skills, and vision data available for future Interactive Resume work without rendering it as About page content. The Home introduction is a top-level string, not a zone entry, because `home` is not an allowed zone. Keep only the three approved projects in project data; the Projects page is outside the current About Me update.
 
 ### Approved content record fields
 
@@ -163,10 +173,14 @@ These are field descriptions, not real entries. Descriptions, dates, alt text, a
 
 | Record | Suggested fields |
 |---|---|
-| Experience | Stable `id`; category; approved title; organization/role if approved; start and end dates if approved; approved description; related photo IDs; optional ordering value. |
-| Photo | Stable `id`; relative file path using the design-brief naming convention; Madina-approved alt text or decorative flag; optional approved caption; optional gallery/group ID. |
-| Project | Stable `id`; exact approved title; approved course label; approved description; YouTube video URL; optional ordering value. Only Logic Gates, Hour of AI, and Robotics are allowed. |
-| Constellation star | Stable `id`; approved dimension label; related experience/project/photo record IDs as appropriate; display order if needed. The six dimensions are Education, Achievements, Experiences, Volunteering Journey, Skills, and Dreams and Aspirations. |
+| Education | Stable `id`; `zone: "education"`; approved institution, school, program, and period. |
+| Experience | Stable `id`; `zone: "experience"`; approved title; organization/role if approved; approved period and description. |
+| Volunteering | Stable `id`; `zone: "volunteering"`; approved title, role, status, and description. |
+| Skills | Stable `id`; `zone: "skills"`; approved category label and item list. |
+| Vision | Stable `id`; `zone: "dreams"`; approved text. |
+| Photo | Stable `id`; `zone` from the approved list; relative file path using the design-brief naming convention; Madina-approved alt text or decorative flag; optional approved caption; optional gallery/group ID. |
+| Project | Stable `id`; `zone: "projects"`; exact approved title; approved course label; approved description; YouTube video URL; optional ordering value. Only Logic Gates, Hour of AI, and Robotics are allowed. |
+| Constellation star | Stable `id`; `zone` from the approved list; approved dimension label; related experience/project/photo record IDs as appropriate; display order if needed. The six dimensions are Education, Achievements, Experiences, Volunteering Journey, Skills, and Dreams and Aspirations. |
 
 Use stable IDs so photos and records can be linked even if their display order changes. Keep discovery state separate from content data. Store only the IDs of discovered stars in `localStorage`; do not store personal data with this progress.
 
@@ -174,7 +188,7 @@ Use stable IDs so photos and records can be linked even if their display order c
 
 1. Confirm that Madina has supplied and approved the experience title, description, category, dates, and any organization or role details to be shown publicly.
 2. If any detail is missing, leave its placeholder or ask Madina. Never fill gaps by guessing.
-3. Add one new experience record to `assets/data/content.js` using the agreed fields and a unique stable ID.
+3. Add one new experience record to `assets/data/experience.js` using the agreed fields, `zone: "experience"`, and a unique stable ID.
 4. Link only photo IDs that exist in the photo records and point to real, approved image files.
 5. Check that the experience appears in the intended About Me or constellation panel without changing layout code.
 6. Test the related page, links, keyboard access, and any images before asking Madina to review it.
@@ -417,7 +431,7 @@ All examples in these guidelines are explicitly fake placeholders and must never
 
 - **Repository layout:** four HTML files at the root with a simplified `assets/` structure. Keep the image folder flat and create optional folders/files only when needed.
 - **Technologies:** plain HTML, CSS, and JavaScript; no framework, backend, package manager, or build step.
-- **Data and scripts:** one `assets/data/content.js` file, loaded with regular deferred scripts. Avoid `fetch()` and required ES-module imports so the same setup works in VS Code Live Server and GitHub Pages.
+- **Data and scripts:** small topic data files under `assets/data/`, loaded with regular deferred scripts before their renderers. Avoid `fetch()` and required ES-module imports so the same setup works in VS Code Live Server and GitHub Pages.
 - **Shared elements:** one `shared-ui.js` for the navigation, mobile menu, and footer rather than repeating them on each page.
 - **CSS:** the approved CSS file split and CSS custom properties, BEM-style class names, and approximate 250–300-line review trigger. Keep page-specific styles in one `pages.css` until separate files become genuinely useful.
 - **Fonts:** self-host licensed DM Serif Display and Nunito `.woff2` files.
