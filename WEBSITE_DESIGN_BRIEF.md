@@ -358,6 +358,8 @@ These are naming examples only, not requests to create files or folders. The tec
 - Typography: DM Serif Display with Nunito and the proposed type scale.
 - Dark mode: the dusk-violet palette and its application to backgrounds, text, controls, and accents.
 - Navigation: compact sticky header and mobile menu behavior.
+- Shared-shell refinements: a same-tab internal page transition using a lilac veil and staggered content entrance, with normal-link fallback and no animation for visitors who prefer reduced motion; a frosted, wave-edged footer with small lilac, butter-yellow, and peach four-pointed sparkles; a Home-linked monogram and **Back to Home** links on About Me, Projects, and Contact.
+- Updated global visual direction: translucent navigation pill with an active-page dot, italic **M** monogram, moon/sun theme toggle, and a soft CSS-gradient atmosphere. Keep the approved light palette as default and reserve the deeper mood for dark mode.
 - Constellation: free star-discovery order, progress count, lines between discovered stars, dim state, and gentle completion moment.
 - Clickable stars: a clearly visible outline or text label in both themes; muted lilac alone is not sufficient.
 - Responsive breakpoints, photo preparation targets, and image naming convention.
@@ -372,3 +374,30 @@ These are naming examples only, not requests to create files or folders. The tec
 ## 13. Scope boundary
 
 This document is design planning only. It does not authorize or include website code, assets, generated imagery, additional documents, configuration changes, commits, or pushes. The technical implementation will be planned separately after Madina reviews and approves the design direction.
+
+## 14. Approved updated visual direction: dreamy lavender global look
+
+The attached mockup is inspiration only and must not be copied pixel by pixel. Keep the approved light lilac palette as the default. Use the existing approved dusky violet palette for dark mode only.
+
+### Global shell to implement
+
+- Use a soft translucent pill for the four-link navigation, with a small glowing dot under the current page and a visible keyboard focus indicator.
+- Replace the text wordmark in the shared header with a small italic serif **M** monogram and a four-pointed sparkle. The monogram links to Home.
+- Use a moon/sun icon in the theme toggle, retaining an accessible functional label and the existing saved light/dark choice.
+- Build a calm atmospheric background from CSS gradients and blurred organic shapes. Keep text and controls on readable surfaces; do not use generated or stock imagery.
+- Keep the existing frosted, wave-edged footer and its restrained four-pointed lilac, butter-yellow, and peach sparkles, navigation links, and GitHub repository icon.
+- For ordinary same-tab internal page links, show a lilac gradient veil with a small sparkle, then fade and raise page content in a short stagger. Modified clicks, new-tab links, and reduced-motion preferences must not be delayed or animated. Back/Forward navigation and browser cache restoration must remain usable. If the script or required browser storage is unavailable, normal links continue to work.
+- Do not add social icons or social links until Madina approves them. If a mail/contact icon is approved later, it must link to the Contact page and must not expose an email address.
+
+### Home hero reserved for Stage 2
+
+When Madina supplies her genuine portrait and approved text, the Home hero may use a very large display-serif name with a small sparkle, a tall arch-shaped portrait window, a thin elliptical orbit with tiny sparkles, and a small frosted-glass badge. The image remains a clearly marked placeholder until the real portrait is provided. A neutral scroll cue may be considered then. Do not copy any wording, image, layout, or exact visual arrangement from the reference.
+
+The full Home hero, orbit, badge, and scroll cue are not part of this global-shell update.
+
+### Unchanged requirements
+
+- Preserve the four sections: Home, About Me, Projects, and Contact. Keep **A LITTLE UNIVERSE OF ME** embedded in About Me.
+- Preserve exactly these projects and labels: **Project 1 = Logic Gates**, **Project 2 = Hour of AI**, and **Project 3 = Robotics**.
+- Keep public personal text, project descriptions, dates, alt text, photographs, contact details, and social links as Madina-provided and approved content or the existing explicit placeholders.
+- Continue to exclude Formula 1-related information and Sinus Academy completely. Never use pure black text, stock photography, or generated imagery.

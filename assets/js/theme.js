@@ -25,6 +25,12 @@
       var isDark = root.getAttribute("data-theme") === "dark";
       if (toggle) {
         toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+
+        var label = toggle.querySelector("[data-theme-label]");
+        if (label) {
+          label.textContent = isDark ? "Light mode" : "Dark mode";
+        }
       }
     }
 
