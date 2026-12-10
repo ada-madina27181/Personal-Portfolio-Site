@@ -31,7 +31,7 @@ The website has exactly four main navigation sections:
 
 ### Confirmed feeling
 
-Light, airy, soft, elegant, warm, cheerful, alive, and dreamy without feeling childish. Keep the result refined and personal, with restrained detail and generous whitespace. Avoid a generic developer portfolio, dark coding aesthetic, or recognizable AI-generated template.
+Light, airy, elegant, warm, cheerful, alive, dreamy, and immersive without feeling childish or chaotic. Keep the result refined and professional, with open layouts and generous whitespace. Allow more creative freedom for animation, interaction, and visual effects while keeping them coherent and comfortable. Avoid a generic developer portfolio, dark coding aesthetic, or recognizable AI-generated template.
 
 ### Composition and visual language
 
@@ -204,56 +204,76 @@ Keep body text comfortably readable, avoid long lines, and do not reduce importa
 
 ## 8. Interactive resume: “A LITTLE UNIVERSE OF ME”
 
-### Visual concept
+### Purpose, placement, and zones
 
-- Place the constellation resume inside About Me, not in its own main navigation section or page.
-- Use a light lilac sky, not a dark night-sky treatment.
-- Place a genuine photo or the name **Madina Babayeva** at the center.
-- Arrange glowing star-shaped entry points around the center, using soft lilac, butter yellow, and peach highlights.
-- Use fine connecting lines only for stars the visitor has discovered.
-- Keep the scene legible, with a non-canvas or list-based way to reach all content if the visual constellation is difficult to use.
+- Keep **A LITTLE UNIVERSE OF ME** embedded in About Me, not in its own main navigation section or page.
+- Make it a small, genuinely playable top-down orb-exploration game, not a set of clickable resume cards.
+- Use six separate zones, all represented in a calm central hub and available in any order:
+  1. **Education**
+  2. **Achievements**
+  3. **Experiences**
+  4. **Volunteering Journey**
+  5. **Skills**
+  6. **Dreams and Aspirations**
+- Keep the zones open, calm, and cosmic rather than maze-like. Use few soft barriers; the orb slides along them and must never become stuck. Hints are available throughout so visitors can continue without frustration.
+- **Student Success Community** and **Speak Up** must be prominent discoveries. Their data entries use a `featured` flag that gives the related star a slightly larger or more distinctive treatment. Their exact content and placement remain subject to Madina's approved information.
 
-### Star dimensions and content
+### Minimum-version gameplay
 
-Each star opens a visual panel for one dimension:
+- A visitor guides a softly glowing butter-yellow and lilac orb from the hub into a zone, explores its open space, and collects four-pointed star discoveries by moving into them. Collecting a star opens its discovery panel; closing the panel returns the visitor to play.
+- Keep all six zones available from the beginning. Empty zones remain present with a clearly marked placeholder discovery star, so each zone can be explored before personal content is supplied. A zone counts as explored when all its discovery stars (or its placeholder star) have been collected.
+- Provide **Explore without playing** within the game area at all times. It gives immediate access to every discovery without changing the player's collected-star progress.
+- Include a visible **Start over** control and a progress counter, for example **Stars collected: [COUNT] of [TOTAL]**. Store progress in `localStorage` using only the IDs of collected stars. **Start over** clears those saved IDs.
+- On collection, show a short, soft sparkle. When all six zones are explored, connect the constellation and let it glow gently. Do not add timers, scores, failure states, or punishment.
+- Use a light lilac cosmic sky by default, with a softly glowing lilac and butter-yellow orb, a gentle trail, four-pointed star collectibles, and soft nebula-like gradients. Dark mode uses the approved deeper dusky-violet palette with the same visual language.
+- Build game visuals with CSS, Canvas, or SVG. Do not use downloaded, stock, or generated images for the game atmosphere.
 
-1. **Education**
-2. **Achievements**
-3. **Experiences**
-4. **Volunteering Journey**
-5. **Skills**
-6. **Dreams and Aspirations**
+### Controls and accessibility
 
-Give the Student Success Community and Speak Up prominent, dedicated content within the relevant Experiences and/or Volunteering content. Their precise categorization and content should be confirmed by Madina. Do not invent dates, outcomes, or achievement entries.
+- Design primarily for desktop and laptop, with one responsive implementation for desktop, tablet, and phone.
+- Support keyboard movement and mouse click/drag guidance on desktop. On touch screens, visitors can drag the orb or tap to guide it.
+- Keep all game controls keyboard accessible, labeled for screen readers, and visibly focused. Announce the current zone, collected stars, hints, and newly opened discoveries to assistive technology.
+- Keep a visible **Hint** control available in every zone. Hints can direct the visitor toward the next uncollected star.
+- Respect `prefers-reduced-motion` without removing gameplay: use a still scene, step-by-step orb movement, and non-animated discovery feedback. Do not rely on color or motion alone to communicate progress.
+- Keep text and controls on readable surfaces and check final contrast and keyboard focus in both themes.
 
-Use `[TEXT TO BE PROVIDED BY MADINA]` for all not-yet-supplied descriptions. Each panel may contain expandable experience cards, dates when confirmed, short approved descriptions, genuine photographs, clickable images with a lightbox, and galleries where there are multiple approved images.
+### Data-driven discoveries and placeholders
 
-### Discovery and feedback
+- Keep zone and discovery content data-driven. A discovery record includes a stable ID, zone, content fields, and optional `featured` status. Adding a discovery to an existing zone must require a data entry only, not a game-code change.
+- Place stars automatically within each zone, for example along a gentle curve. Adding a discovery must not require coordinates. Optional manual positions may be supported for later tuning, but are never required.
+- Use clearly marked placeholders for every unapproved field:
+  - `[TITLE TO BE PROVIDED BY MADINA]`
+  - `[DESCRIPTION TO BE PROVIDED BY MADINA]`
+  - `[CAPTION TO BE PROVIDED BY MADINA]`
+  - `[PHOTO TO BE PROVIDED BY MADINA]`
+  - `[ALT TEXT TO BE PROVIDED BY MADINA]`
+- Empty zones keep their placeholders. Do not invent biography, titles, descriptions, captions, hidden-star messages, dates, or photo alt text.
+- Use only genuine photos supplied and approved by Madina. A missing photo stays a neutral placeholder.
 
-- Start undiscovered stars in a dim but still perceivable state; do not make available content appear disabled or inaccessible.
-- When a visitor opens a star, mark it discovered and brighten it. Connect discovered stars with subtle lines.
-- Show progress with a text and visual count, for example a neutral functional label format: **Stars discovered: [COUNT] of [TOTAL]**.
-- Once all stars have been discovered, offer a small visual completion moment such as a gentle constellation glow or a brief sparkle. Do not use sound, forced waits, or flashing.
-- Approved interaction: let visitors choose any star in any order, with a subtle visual cue for undiscovered entries. Avoid timers, scores, locked content, or pressure to complete.
-- Every clickable star must have a clearly visible outline or text label in both light and dark themes. Do not rely on muted lilac alone for visibility or interactivity. Use a contrast-checked outline (for example, `#554568` on light surfaces and `#CDB8EF` on dark surfaces) or a persistent text label; maintain a separate visible keyboard-focus indicator.
-- Keep the panels usable without relying on motion or color alone. Discovery state must be communicated in text or with a non-color visual cue as well.
+### Optional later stage: hidden stars, challenges, and rewards
 
-### Input, motion, and data model
+- Do not include hidden stars or extra challenges in the minimum version.
+- In one separately approved optional stage, add one hidden star per zone. Hints remain available; finding all six hidden stars reveals a small visual bonus, such as a second constellation pattern that connects and glows softly.
+- A gentle, non-timed route variation may provide a small challenge in each zone. It must not add failure, punishment, or block access to required discoveries.
+- Any hidden-star message or other public text remains `[HIDDEN STAR MESSAGE TO BE PROVIDED BY MADINA]` until Madina supplies and approves it.
 
-- Support pointer, touch, and keyboard input. Stars must be reachable and operable with a keyboard; Enter/Space should activate them, and focus should be visible.
-- Make touch targets at least 44 by 44 CSS pixels where practical, even if the visible star is smaller.
-- Provide a predictable way to close panels and return focus to the activated star.
-- Respect `prefers-reduced-motion`: remove or minimize floating, drifting, reveal, and transition effects while preserving all information and interaction.
-- At a design level, treat stars, cards, dates, descriptions, photo references, alt text, and gallery ordering as content data associated with a dimension. New approved content should be addable without changing the visual layout.
-- The technical document will define the actual data format and implementation. Do not create data or code as part of this brief.
+### Planned stages and prerequisites
+
+1. **Design brief:** Madina reviews and approves this plan. No personal content is needed.
+2. **Minimum playable game:** This comes only after the Projects page and About Me content stages, and only after Madina explicitly approves starting the game. Use placeholders wherever approved content is not yet available.
+3. **Discovery content:** Before adding real entries, Madina provides the exact approved title, description, caption, photo (if any), and alt text for each discovery, and confirms which entries are featured.
+4. **Testing and tuning:** Madina reviews desktop, touch, keyboard, screen-reader, and reduced-motion behavior and provides feedback. No new personal text is needed.
+5. **Optional hidden-star stage:** This requires separate approval before implementation; Madina may also supply any approved hidden-star messages or assets.
+
+This brief records design intent only. It does not authorize game implementation or create a data file.
 
 ## 9. Motion, responsive behavior, and accessibility
 
 ### Motion
 
-- Use only subtle, soft motion: slow gradient drift, gentle sparkle movement, soft hover feedback, and restrained scroll reveals.
-- Keep motion brief and avoid parallax, rapid scaling, bouncing, flashing, or distracting loops.
-- Follow `prefers-reduced-motion`; offer the same information and interaction without decorative movement.
+- Allow creative, immersive motion and interactive effects while keeping the experience elegant, professional, and coherent rather than chaotic or distracting.
+- In the game, keep the orb's trail, star-collection sparkle, and all-zone completion glow soft and brief. Avoid flashing or effects that obscure content.
+- Follow `prefers-reduced-motion`; preserve game interaction with a still scene, step-by-step movement, and non-animated feedback.
 - Use hover effects as an enhancement only. Touch and keyboard states must remain clear.
 
 ### Responsive layout
@@ -343,9 +363,13 @@ These are naming examples only, not requests to create files or folders. The tec
 - Use Madina's approved wording exactly as provided.
 - Until approved wording exists, use explicit markers:
   - `[TEXT TO BE PROVIDED BY MADINA]`
+  - `[TITLE TO BE PROVIDED BY MADINA]`
+  - `[DESCRIPTION TO BE PROVIDED BY MADINA]`
+  - `[CAPTION TO BE PROVIDED BY MADINA]`
   - `[PROJECT DESCRIPTION TO BE PROVIDED BY MADINA]`
   - `[PHOTO TO BE PROVIDED BY MADINA]`
   - `[ALT TEXT TO BE PROVIDED BY MADINA]`
+  - `[HIDDEN STAR MESSAGE TO BE PROVIDED BY MADINA]`
   - `[CONTACT INFORMATION TO BE PROVIDED BY MADINA]`
   - `[SOCIAL LINKS TO BE PROVIDED BY MADINA]`
 - Do not invent personal stories, achievements, dates, skill levels, project details, testimonials, statistics, or goals.
@@ -359,9 +383,13 @@ These are naming examples only, not requests to create files or folders. The tec
 - Dark mode: the dusk-violet palette and its application to backgrounds, text, controls, and accents.
 - Navigation: compact sticky header and mobile menu behavior.
 - Shared-shell refinements: a same-tab internal page transition using a lilac veil and staggered content entrance, with normal-link fallback and no animation for visitors who prefer reduced motion; a frosted, wave-edged footer with small lilac, butter-yellow, and peach four-pointed sparkles; a Home-linked monogram and **Back to Home** links on About Me, Projects, and Contact.
-- Updated global visual direction: translucent navigation pill with an active-page dot, italic **M** monogram, moon/sun theme toggle, and a soft CSS-gradient atmosphere. Keep the approved light palette as default and reserve the deeper mood for dark mode.
-- Constellation: free star-discovery order, progress count, lines between discovered stars, dim state, and gentle completion moment.
-- Clickable stars: a clearly visible outline or text label in both themes; muted lilac alone is not sufficient.
+- Updated global visual direction: translucent navigation pill with an active-page dot, italic **M** monogram, moon/sun theme toggle, and a layered lilac atmosphere with soft glows and stars. Keep the approved light palette as default and reserve the deeper mood for dark mode.
+- Interactive resume game: six zones, movement-guided orb exploration, automatically placed four-pointed star discoveries, persistent access to **Explore without playing**, and a data-driven content model.
+- Minimum game feedback: collected-star progress counter, **Start over** control, progress stored in `localStorage` as collected-star IDs only, a short collection sparkle, and a gentle all-zone constellation completion moment.
+- Featured discoveries: Student Success Community and Speak Up use a `featured` data flag and a slightly larger or more distinctive star.
+- Optional future game stage: one hidden star per zone and a small visual bonus for finding all six; not part of the minimum version and requires separate approval.
+- Game accessibility: mouse, keyboard, and touch controls; hints in every zone; screen-reader labels and announcements; and a playable reduced-motion mode.
+- Game visual direction: light lilac cosmic sky by default, dusky-violet dark mode, softly glowing orb and trail, four-pointed stars, and soft nebula gradients made with CSS, Canvas, or SVG.
 - Responsive breakpoints, photo preparation targets, and image naming convention.
 - Project labels: **Project 1 = Logic Gates**, **Project 2 = Hour of AI**, **Project 3 = Robotics**.
 
@@ -370,21 +398,22 @@ These are naming examples only, not requests to create files or folders. The tec
 1. Which genuine photos do you plan to provide for the home hero, About Me, each project, and each constellation star?
 2. Which public contact details and social links should appear, if any?
 3. Please provide approved public-facing text, project descriptions, photo alt text, and any confirmed dates when ready. Keep the existing placeholders until then.
+4. Before game content is populated, provide each discovery's exact approved title, description, caption, photo (if any), and alt text. Confirm the featured status of Student Success Community and Speak Up; keep all other missing fields as placeholders.
 
 ## 13. Scope boundary
 
-This document is design planning only. It does not authorize or include website code, assets, generated imagery, additional documents, configuration changes, commits, or pushes. The technical implementation will be planned separately after Madina reviews and approves the design direction.
+This document is design planning only. It does not authorize or include website code, assets, generated imagery, additional documents, configuration changes, commits, or pushes. The game must come after the Projects page and About Me content stages, and must not begin until Madina explicitly approves implementation. Optional game enhancements require separate approval.
 
 ## 14. Approved updated visual direction: dreamy lavender global look
 
-The attached mockup is inspiration only and must not be copied pixel by pixel. Keep the approved light lilac palette as the default. Use the existing approved dusky violet palette for dark mode only.
+The attached mockup is inspiration only and must not be copied pixel by pixel. The main page background is a layered lilac atmosphere, not a flat near-white color. Keep the approved light lilac palette as the default, with a clearly visible but airy lavender base and soft pastel glows. Use the existing approved dusky violet palette for dark mode only.
 
 ### Global shell to implement
 
 - Use a soft translucent pill for the four-link navigation, with a small glowing dot under the current page and a visible keyboard focus indicator.
 - Replace the text wordmark in the shared header with a small italic serif **M** monogram and a four-pointed sparkle. The monogram links to Home.
 - Use a moon/sun icon in the theme toggle, retaining an accessible functional label and the existing saved light/dark choice.
-- Build a calm atmospheric background from CSS gradients and blurred organic shapes. Keep text and controls on readable surfaces; do not use generated or stock imagery.
+- Build the background from a lilac-to-lavender gradient base, large soft lilac, violet, peach, and butter-yellow glows, and a few small four-pointed stars. Use CSS only, with very slow glow drift disabled for reduced-motion preferences. Keep color-strength, blur, and drift-duration controls in clearly named CSS variables. Keep text and controls on readable surfaces; do not use generated or stock imagery.
 - Keep the existing frosted, wave-edged footer and its restrained four-pointed lilac, butter-yellow, and peach sparkles, navigation links, and GitHub repository icon.
 - For ordinary same-tab internal page links, show a lilac gradient veil with a small sparkle, then fade and raise page content in a short stagger. Modified clicks, new-tab links, and reduced-motion preferences must not be delayed or animated. Back/Forward navigation and browser cache restoration must remain usable. If the script or required browser storage is unavailable, normal links continue to work.
 - Do not add social icons or social links until Madina approves them. If a mail/contact icon is approved later, it must link to the Contact page and must not expose an email address.
