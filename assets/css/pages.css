@@ -35,13 +35,13 @@
   isolation: isolate;
   width: min(100%, 26rem);
   margin-inline: auto;
-  padding-block-end: 1.25rem;
+  padding-block-end: 2.75rem;
 }
 
 .home-hero__visual::before {
   position: absolute;
   z-index: 0;
-  inset: -2% -2% 2%;
+  inset: -2% -2% calc(2% + 1.5rem);
   border: 1px solid var(--color-orbit);
   border-radius: 50%;
   box-shadow: 0 0 2rem var(--color-orbit-glow);
@@ -67,7 +67,7 @@
   position: relative;
   z-index: 1;
   width: min(100%, 22rem);
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   margin-inline: auto;
   overflow: hidden;
   border-radius: 50% 50% 1.5rem 1.5rem;
@@ -92,6 +92,8 @@
 }
 
 .home-hero__portrait {
+  --home-hero-portrait-object-position: center 50%;
+
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -101,13 +103,13 @@
   border: 1px solid var(--color-muted-accent);
   border-radius: inherit;
   object-fit: cover;
-  object-position: center 24%;
+  object-position: var(--home-hero-portrait-object-position);
 }
 
 .home-hero__badge {
   position: absolute;
   z-index: 3;
-  inset-block-end: 0.25rem;
+  inset-block-end: 0.0625rem;
   inset-inline-start: 50%;
   display: inline-flex;
   min-height: 2.75rem;
@@ -171,7 +173,7 @@
 }
 
 .sparkle--two {
-  bottom: 20%;
+  bottom: calc(20% + 1.2rem);
   left: 1%;
   color: var(--color-yellow);
   font-size: 0.75rem;
@@ -291,7 +293,7 @@
 
 @media (max-width: 767px) {
   .home-hero__visual::before {
-    inset: -1% -2% 1%;
+    inset: -1% -2% calc(1% + 1.5rem);
     transform: rotate(-1deg);
   }
 }
