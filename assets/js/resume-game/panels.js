@@ -8,6 +8,7 @@
     var quickResumeDialog = root.querySelector('[data-game-dialog="quick-resume"]');
     var gateDialog = root.querySelector('[data-game-dialog="gate"]');
     var gateTitle = root.querySelector("[data-game-gate-title]");
+    var worldContent = root.querySelector("[data-game-world-content]");
     var mode = "start";
     var quickResumeReturn = null;
     var gateReturn = null;
@@ -120,6 +121,14 @@
       };
       mode = "gate";
       gateTitle.textContent = world.title;
+      if (world.id === "education-kingdom" && game.educationWorld) {
+        game.educationWorld.render(worldContent);
+      } else {
+        worldContent.replaceChildren();
+        var placeholder = document.createElement("p");
+        placeholder.textContent = "This world will open in a later milestone.";
+        worldContent.appendChild(placeholder);
+      }
       gateDialog.showModal();
       gateDialog.querySelector('[data-game-action="close-gate"]').focus();
       announce(world.title + " opened.");

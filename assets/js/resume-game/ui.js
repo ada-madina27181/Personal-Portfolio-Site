@@ -159,5 +159,6 @@
     }
   });
 
+  window.addEventListener("resume-game-progress", updateProgress);
   updateProgress();
 })();

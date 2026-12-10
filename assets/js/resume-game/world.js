@@ -143,6 +143,21 @@
         context.fill();
         context.restore();
       });
+
+      for (var cloudIndex = 0; cloudIndex < 4; cloudIndex += 1) {
+        var cloudX = 80 + cloudIndex * 155;
+        var cloudY = 45 + (cloudIndex % 2) * 45;
+        var drift = reducedMotion ? 0 : Math.sin(time / 1800 + cloudIndex) * 5;
+        context.save();
+        context.globalAlpha = 0.42;
+        context.fillStyle = colors.page;
+        context.beginPath();
+        context.arc(cloudX + drift, cloudY, 15, 0, Math.PI * 2);
+        context.arc(cloudX + 18 + drift, cloudY - 5, 20, 0, Math.PI * 2);
+        context.arc(cloudX + 39 + drift, cloudY, 14, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
     }
 
     function drawPaths(context, colors) {

@@ -94,3 +94,157 @@
   font-weight: 800;
   text-underline-offset: 0.2em;
 }
+
+.education-world {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(15rem, 0.85fr);
+  gap: 1rem;
+}
+
+.education-world__challenge,
+.education-world__discovery {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-orbit);
+  border-radius: 1rem;
+  background: var(--color-section-surface);
+}
+
+.education-world h4,
+.education-world h5,
+.education-world p {
+  margin-top: 0;
+}
+
+.education-world__instructions,
+.education-world__feedback {
+  min-height: 1.7em;
+}
+
+.education-world__sequence {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: education-step;
+}
+
+.education-world__step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, var(--color-page), var(--color-accent-soft));
+  box-shadow: inset 0 1px 0 var(--color-glass-highlight);
+}
+
+.education-world__step-label {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 800;
+}
+
+.education-world__step-controls,
+.education-world__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.education-world__move {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-control-border);
+  border-radius: 999px;
+  background: var(--color-section-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.education-world__move:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.education-world__actions {
+  margin-top: 0.85rem;
+}
+
+.education-world__feedback {
+  margin: 0.75rem 0 0;
+  color: var(--color-nav-active);
+  font-weight: 800;
+}
+
+.education-world__discovery {
+  display: grid;
+  align-content: start;
+  gap: 0.65rem;
+}
+
+.education-world__discovery-title {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.education-world__card {
+  padding: 0.75rem;
+  border: 1px solid var(--color-orbit);
+  border-radius: 0.85rem;
+  background: var(--color-page);
+}
+
+.education-world__card h5 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.education-world__card ul {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+}
+
+.education-world__photo-slot {
+  display: grid;
+  min-height: 6rem;
+  place-items: center;
+  margin: 0.65rem 0 0;
+  padding: 0.65rem;
+  border: 1px dashed var(--color-control-border);
+  border-radius: 0.75rem;
+  background: var(--color-section);
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.education-world__photo-slot span {
+  color: var(--color-nav-active);
+  font-weight: 800;
+}
+
+.education-world__photo-slot code {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .education-world {
+    grid-template-columns: 1fr;
+  }
+
+  .education-world__step {
+    grid-template-columns: 1fr;
+  }
+
+  .education-world__step-controls {
+    justify-content: flex-start;
+  }
+}
