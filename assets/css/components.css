@@ -161,11 +161,39 @@
   gap: 1.25rem;
 }
 
-.project-card__image {
-  min-height: 12rem;
-  border: 0;
+.project-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
   border-bottom: 1px solid var(--color-card);
-  border-radius: 0;
+  background: var(--color-section-surface);
+}
+
+.project-card__video-placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 24% 18%, var(--color-photo-glow-warm), transparent 48%),
+    radial-gradient(ellipse at 78% 78%, var(--color-photo-glow-mauve), transparent 54%),
+    var(--color-section-surface);
+}
+
+.project-card__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  visibility: hidden;
+}
+
+.project-card__media[data-video-ready="true"] .project-card__video {
+  visibility: visible;
+}
+
+.project-card__media[data-video-ready="true"] .project-card__video-placeholder {
+  display: none;
 }
 
 .project-card__body {

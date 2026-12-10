@@ -15,7 +15,7 @@ Future work must support these course requirements:
 
 - A Home page with Madina's approved profile photograph.
 - About and Projects pages.
-- Exactly three projects, with title, Madina-approved description, and genuine photo(s) or screenshot(s) for each:
+- Exactly three projects, with title, Madina-approved description, and a YouTube video supplied by Madina for each:
   1. **Project 1 — Logic Gates**
   2. **Project 2 — Hour of AI**
   3. **Project 3 — Robotics**
@@ -165,7 +165,7 @@ These are field descriptions, not real entries. Descriptions, dates, alt text, a
 |---|---|
 | Experience | Stable `id`; category; approved title; organization/role if approved; start and end dates if approved; approved description; related photo IDs; optional ordering value. |
 | Photo | Stable `id`; relative file path using the design-brief naming convention; Madina-approved alt text or decorative flag; optional approved caption; optional gallery/group ID. |
-| Project | Stable `id`; exact approved title; approved course label; approved description; photo IDs; optional ordering value. Only Logic Gates, Hour of AI, and Robotics are allowed. |
+| Project | Stable `id`; exact approved title; approved course label; approved description; YouTube video URL; optional ordering value. Only Logic Gates, Hour of AI, and Robotics are allowed. |
 | Constellation star | Stable `id`; approved dimension label; related experience/project/photo record IDs as appropriate; display order if needed. The six dimensions are Education, Achievements, Experiences, Volunteering Journey, Skills, and Dreams and Aspirations. |
 
 Use stable IDs so photos and records can be linked even if their display order changes. Keep discovery state separate from content data. Store only the IDs of discovered stars in `localStorage`; do not store personal data with this progress.
@@ -235,16 +235,16 @@ In simple terms, WebP keeps photos smaller, SVG keeps simple icons sharp at any 
 
 ### Approved size budgets
 
-These approved targets limit download time. Project screenshots must remain readable and must not be compressed beyond usefulness:
+These approved targets limit download time. Retained images must remain readable and must not be compressed beyond usefulness:
 
 | Image use | Suggested maximum per file |
 |---|---:|
 | Home/center portrait | 350 KB |
 | About/resume photo | 250 KB |
-| Project photo or screenshot | 450 KB |
 | Small local SVG icon | 50 KB |
 
 Prepare appropriately sized images instead of relying on the browser to download a very large original and shrink it. Use responsive image sources when helpful. Include intrinsic width and height to reduce layout shift.
+The Projects page uses Madina-provided YouTube embeds instead of project photos or screenshots. Load the embeds lazily and provide a direct YouTube link as a fallback; do not download or store separate project video files.
 
 ### Loading, alt text, and missing images
 

@@ -186,12 +186,12 @@ Keep body text comfortably readable, avoid long lines, and do not reduce importa
 ### Projects
 
 - Show exactly three cards, one each for **Logic Gates**, **Hour of AI**, and **Robotics**.
-- Each card includes the confirmed project title, `[PROJECT DESCRIPTION TO BE PROVIDED BY MADINA]`, and a real project photo or screenshot supplied by Madina.
+- Each card includes the confirmed project title, Madina-provided project description, and its YouTube video supplied by Madina. Do not add project photos or screenshots.
 - Approved course-label mapping:
   - **Project 1:** Logic Gates
   - **Project 2:** Hour of AI
   - **Project 3:** Robotics
-- Use a consistent card system and image ratio, with a clear title hierarchy and keyboard-visible link or detail action.
+- Use a consistent card system with a 16:9 video player, a clear title hierarchy, and an accessible video title.
 - Do not invent project methods, technologies, outcomes, or descriptions.
 
 ### Contact
@@ -318,10 +318,12 @@ Use only genuine photographs or screenshots supplied and approved by Madina. Do 
 |---|---|---|
 | Home hero | Approved personal portrait | Portrait; 1600 px or more on longest edge |
 | About Me | Optional personal, study, or activity photos selected by Madina | Portrait or landscape; 1200 px or more on longest edge |
-| Projects — Logic Gates | Real project photo or screenshot | Usually landscape; 1200 px or more on longest edge |
-| Projects — Hour of AI | Real project photo or screenshot | Usually landscape; 1200 px or more on longest edge |
-| Projects — Robotics | Real project photo or screenshot | Usually landscape; 1200 px or more on longest edge |
 | Contact | Optional approved portrait; not required | Portrait; 1200 px or more on longest edge |
+
+### Project video checklist
+
+- Embed the YouTube videos supplied by Madina for **Logic Gates**, **Hour of AI**, and **Robotics**, with a direct YouTube link as a fallback.
+- Use privacy-enhanced YouTube embeds and lazy loading. Do not add project photos or screenshots.
 
 ### Photo checklist for every constellation star
 
