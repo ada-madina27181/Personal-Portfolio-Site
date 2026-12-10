@@ -123,6 +123,8 @@
       gateTitle.textContent = world.title;
       if (world.id === "education-kingdom" && game.educationWorld) {
         game.educationWorld.render(worldContent);
+      } else if (world.id === "experience-world" && game.experienceWorld) {
+        game.experienceWorld.render(worldContent);
       } else {
         worldContent.replaceChildren();
         var placeholder = document.createElement("p");

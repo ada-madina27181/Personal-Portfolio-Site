@@ -3,10 +3,13 @@ window.portfolioContent.experience = [
   {
     id: "student-success-community",
     zone: "experience",
-    title: "Student Success Community, ADA University",
+    title: "Student Success Community (SSC), ADA University",
     role: "Academic Program Manager",
     period: "Assistant since September 2026",
-    description: "Coordinating academic program activities and supporting the learning community; handling reporting.",
+    details: [
+      "Coordinating academic program activities and supporting the learning community",
+      "Handling reporting"
+    ],
     photos: [
       {
         id: "resume-experience-ssc-photo-01",
@@ -22,7 +25,7 @@ window.portfolioContent.experience = [
     zone: "experience",
     title: "Speak Up",
     role: "Program Manager",
-    description: "A program of the Student Success Community that helps children improve their English. I am its manager.",
+    description: "A program of the Student Success Community that helps children improve their English.",
     details: [
       "53 accepted students",
       "4 groups",

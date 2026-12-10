@@ -119,7 +119,20 @@ window.portfolioContent.resumeGame = {
   ],
   challenges: [
     { id: "education-milestone-order", zone: "education", worldId: "education-kingdom", type: "sequence" },
-    { id: "experience-coordination", zone: "experience", worldId: "experience-world", type: "coordination" },
+    {
+      id: "experience-coordination",
+      zone: "experience",
+      worldId: "experience-world",
+      type: "coordination",
+      matches: [
+        { entryId: "private-tutor-mathematics-informatics", detailIndex: 0 },
+        { entryId: "private-tutor-mathematics-informatics", detailIndex: 1 },
+        { entryId: "student-success-community", detailIndex: 0 },
+        { entryId: "student-success-community", detailIndex: 1 },
+        { entryId: "speak-up", detailIndex: 4 },
+        { entryId: "speak-up", detailIndex: 5 }
+      ]
+    },
     { id: "volunteering-community-mission", zone: "volunteering", worldId: "helping-hands-island", type: "community-mission" },
     { id: "project-logic-gates-inputs", zone: "projects", worldId: "innovation-lab", projectId: "logic-gates", type: "logic-gates" },
     { id: "project-hour-of-ai-sequence", zone: "projects", worldId: "innovation-lab", projectId: "hour-of-ai", type: "sequence" },
