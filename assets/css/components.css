@@ -1,0 +1,135 @@
+.eyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.text-placeholder {
+  color: var(--color-text);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.15rem;
+  border: 2px solid var(--color-control-border);
+  border-radius: 999px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button--primary {
+  border-color: var(--color-control-border);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.button--secondary {
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+.button:hover,
+.menu-button:hover,
+.theme-toggle:hover {
+  box-shadow: 0 0 0 3px var(--color-card);
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.text-link {
+  padding: 0.6rem 0.25rem;
+  font-weight: 800;
+}
+
+.photo-placeholder {
+  display: grid;
+  min-height: 13rem;
+  place-items: center;
+  padding: 1.25rem;
+  border: 1px solid var(--color-muted-accent);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 30% 25%, var(--color-peach), transparent 40%),
+    radial-gradient(ellipse at 75% 70%, var(--color-accent), transparent 45%),
+    var(--color-section);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.photo-placeholder span {
+  max-width: 14rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--color-page);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.photo-placeholder--portrait {
+  min-height: 22rem;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 1.5rem 1.5rem;
+}
+
+.content-card,
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--color-card);
+  border-radius: 1.5rem;
+  background: var(--color-section);
+  box-shadow: var(--shadow-soft);
+}
+
+.content-card {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.content-card > :last-child,
+.project-card__body > :last-child {
+  margin-bottom: 0;
+}
+
+.project-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-card__image {
+  min-height: 12rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-card);
+  border-radius: 0;
+}
+
+.project-card__body {
+  padding: 1.25rem;
+}
+
+.project-card__body h2 {
+  font-size: 1.8rem;
+}
+
+@media (min-width: 640px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
