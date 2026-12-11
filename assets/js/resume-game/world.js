@@ -4,15 +4,32 @@
   var game = window.resumeGame = window.resumeGame || {};
 
   function create(config) {
-    var map = config.hub;
     var player = {
-      x: map.playerStart.x,
-      y: map.playerStart.y,
+      x: config.hub.playerStart.x,
+      y: config.hub.playerStart.y,
       radius: 19,
       walkTime: 0
     };
+    var currentWorldId = null;
+    var camera = { x: 0, y: 0 };
+
+    function currentWorld() {
+      return config.worlds.find(function (item) { return item.id === currentWorldId; }) || null;
+    }
+
+    function currentMap() {
+      if (!currentWorldId) {
+        return config.hub;
+      }
+      var map = config.worldMaps.find(function (item) { return item.worldId === currentWorldId; });
+      if (!map) {
+        throw new Error("Resume game map is missing: " + currentWorldId);
+      }
+      return map;
+    }
 
     function collidesAt(x, y) {
+      var map = currentMap();
       if (x < player.radius || y < player.radius ||
         x > map.width - player.radius || y > map.height - player.radius) {
         return true;
@@ -47,188 +64,470 @@
       if (!length) {
         return;
       }
-
-      var distance = 220 * Math.min(seconds, 0.05);
-      var moved = moveBy(direction.x / length * distance, direction.y / length * distance);
-      if (moved) {
+      if (moveBy(
+        direction.x / length * 220 * Math.min(seconds, 0.05),
+        direction.y / length * 220 * Math.min(seconds, 0.05)
+      )) {
         player.walkTime += seconds;
       }
     }
 
     function step(x, y) {
       var length = Math.sqrt(x * x + y * y);
-      if (!length) {
-        return;
-      }
-      if (moveBy(x / length * 46, y / length * 46)) {
+      if (length && moveBy(x / length * 46, y / length * 46)) {
         player.walkTime += 1;
       }
     }
 
-    function reset() {
+    function resetPlayer(map) {
       player.x = map.playerStart.x;
       player.y = map.playerStart.y;
       player.walkTime = 0;
+      camera.x = 0;
+      camera.y = 0;
     }
 
-    function nearbyWorld() {
+    function enterWorld(worldId) {
+      var map = config.worldMaps.find(function (item) { return item.worldId === worldId; });
+      if (!map || !config.worlds.some(function (item) { return item.id === worldId; })) {
+        throw new Error("Cannot enter unknown resume game world: " + worldId);
+      }
+      currentWorldId = worldId;
+      resetPlayer(map);
+      return currentWorld();
+    }
+
+    function returnToHub() {
+      var previousWorld = currentWorld();
+      currentWorldId = null;
+      resetPlayer(config.hub);
+      return previousWorld;
+    }
+
+    function nearbyInteraction(progress) {
+      var targets = [];
+      var map = currentMap();
+
+      if (!currentWorldId) {
+        config.worlds.forEach(function (item) {
+          targets.push({
+            id: item.id,
+            kind: "gate",
+            worldId: item.id,
+            label: item.title,
+            x: item.gate.x,
+            y: item.gate.y,
+            radius: 82
+          });
+        });
+      } else {
+        (map.objects || []).forEach(function (item) {
+          if (item.kind === "collectible" && progress &&
+            progress.collectedItemIds.indexOf(item.itemId) !== -1) {
+            return;
+          }
+          targets.push(item);
+        });
+      }
+
       var nearest = null;
       var nearestDistance = Infinity;
-
-      config.worlds.forEach(function (world) {
-        var dx = player.x - world.gate.x;
-        var dy = player.y - world.gate.y;
+      targets.forEach(function (item) {
+        var dx = player.x - item.x;
+        var dy = player.y - item.y;
         var distance = Math.sqrt(dx * dx + dy * dy);
-        if (distance < nearestDistance) {
-          nearest = world;
+        var reach = item.radius || (item.kind === "gate" ? 82 : 64);
+        if (distance <= reach && distance < nearestDistance) {
+          nearest = item;
           nearestDistance = distance;
         }
       });
-
-      return nearestDistance <= 104 ? nearest : null;
+      return nearest;
     }
 
-    function getCamera(viewWidth, viewHeight) {
-      return {
-        x: Math.max(0, Math.min(map.width - viewWidth, player.x - viewWidth / 2)),
-        y: Math.max(0, Math.min(map.height - viewHeight, player.y - viewHeight / 2))
-      };
-    }
-
-    function star(context, x, y, radius, color, alpha) {
+    function drawStar(context, x, y, radius, color, alpha) {
       context.save();
       context.globalAlpha = alpha;
       context.fillStyle = color;
       context.beginPath();
-      context.moveTo(x, y - radius);
-      context.lineTo(x + radius * 0.32, y - radius * 0.32);
-      context.lineTo(x + radius, y);
-      context.lineTo(x + radius * 0.32, y + radius * 0.32);
-      context.lineTo(x, y + radius);
-      context.lineTo(x - radius * 0.32, y + radius * 0.32);
-      context.lineTo(x - radius, y);
-      context.lineTo(x - radius * 0.32, y - radius * 0.32);
+      for (var point = 0; point < 10; point += 1) {
+        var angle = -Math.PI / 2 + point * Math.PI / 5;
+        var distance = point % 2 ? radius * 0.43 : radius;
+        var px = x + Math.cos(angle) * distance;
+        var py = y + Math.sin(angle) * distance;
+        if (point === 0) {
+          context.moveTo(px, py);
+        } else {
+          context.lineTo(px, py);
+        }
+      }
       context.closePath();
       context.fill();
       context.restore();
     }
 
-    function drawScenery(context, colors, time, reducedMotion) {
-      for (var index = 0; index < 38; index += 1) {
-        var x = 70 + (index * 197) % (map.width - 140);
-        var y = 55 + (index * 131) % (map.height - 110);
-        var pulse = reducedMotion ? 0.48 : 0.3 + (Math.sin(time / 700 + index) + 1) * 0.16;
-        star(context, x, y, 4 + index % 4, colors.yellow, pulse);
-      }
-
-      map.obstacles.forEach(function (obstacle, index) {
-        context.save();
-        context.fillStyle = index % 2 ? colors.peach : colors.accent;
-        context.globalAlpha = 0.8;
-        context.beginPath();
-        context.ellipse(
-          obstacle.x,
-          obstacle.y,
-          obstacle.radius * 1.24,
-          obstacle.radius * 0.72,
-          index * 0.38,
-          0,
-          Math.PI * 2
-        );
-        context.fill();
-        context.globalAlpha = 0.42;
-        context.fillStyle = colors.yellow;
-        context.beginPath();
-        context.arc(obstacle.x - 8, obstacle.y - 7, obstacle.radius * 0.27, 0, Math.PI * 2);
-        context.fill();
-        context.restore();
-      });
-
-      for (var cloudIndex = 0; cloudIndex < 4; cloudIndex += 1) {
-        var cloudX = 80 + cloudIndex * 155;
-        var cloudY = 45 + (cloudIndex % 2) * 45;
-        var drift = reducedMotion ? 0 : Math.sin(time / 1800 + cloudIndex) * 5;
-        context.save();
-        context.globalAlpha = 0.42;
-        context.fillStyle = colors.page;
-        context.beginPath();
-        context.arc(cloudX + drift, cloudY, 15, 0, Math.PI * 2);
-        context.arc(cloudX + 18 + drift, cloudY - 5, 20, 0, Math.PI * 2);
-        context.arc(cloudX + 39 + drift, cloudY, 14, 0, Math.PI * 2);
-        context.fill();
-        context.restore();
-      }
+    function drawTree(context, x, y, scale, colors) {
+      context.save();
+      context.translate(x, y);
+      context.fillStyle = colors.peach;
+      context.fillRect(-4 * scale, 0, 8 * scale, 24 * scale);
+      context.fillStyle = colors.accent;
+      context.beginPath();
+      context.arc(0, -8 * scale, 18 * scale, 0, Math.PI * 2);
+      context.arc(-11 * scale, 0, 12 * scale, 0, Math.PI * 2);
+      context.arc(11 * scale, 0, 12 * scale, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
     }
 
-    function drawPaths(context, colors) {
+    function drawBuilding(context, x, y, width, height, colors, withRoof) {
+      context.save();
+      context.fillStyle = colors.card;
+      context.strokeStyle = colors.path;
+      context.lineWidth = 2;
+      context.fillRect(x, y, width, height);
+      context.strokeRect(x, y, width, height);
+      if (withRoof) {
+        context.fillStyle = colors.accent;
+        context.beginPath();
+        context.moveTo(x - 9, y);
+        context.lineTo(x + width / 2, y - 25);
+        context.lineTo(x + width + 9, y);
+        context.closePath();
+        context.fill();
+      }
+      context.fillStyle = colors.hub;
+      for (var column = 0; column < 3; column += 1) {
+        context.fillRect(x + 14 + column * (width - 28) / 3, y + 16, 16, 22);
+      }
+      context.fillStyle = colors.accent;
+      context.fillRect(x + width / 2 - 9, y + height - 31, 18, 31);
+      context.restore();
+    }
+
+    function drawPerson(context, x, y, colors, second) {
+      context.save();
+      context.fillStyle = second ? colors.accent : colors.peach;
+      context.beginPath();
+      context.arc(x, y - 14, 8, 0, Math.PI * 2);
+      context.fill();
+      context.fillRect(x - 7, y - 5, 14, 20);
+      context.strokeStyle = colors.text;
+      context.lineWidth = 2;
+      context.beginPath();
+      context.moveTo(x - 4, y + 15);
+      context.lineTo(x - 7, y + 23);
+      context.moveTo(x + 4, y + 15);
+      context.lineTo(x + 7, y + 23);
+      context.stroke();
+      context.restore();
+    }
+
+    function drawHub(context, colors, time, reducedMotion, progress) {
+      var map = config.hub;
+      var background = context.createLinearGradient(0, 0, map.width, map.height);
+      background.addColorStop(0, colors.page);
+      background.addColorStop(1, colors.section);
+      context.fillStyle = background;
+      context.fillRect(0, 0, map.width, map.height);
+
+      for (var index = 0; index < 38; index += 1) {
+        var starX = 70 + (index * 197) % (config.hub.width - 140);
+        var starY = 55 + (index * 131) % (config.hub.height - 110);
+        var pulse = reducedMotion ? 0.48 : 0.3 + (Math.sin(time / 700 + index) + 1) * 0.16;
+        drawStar(context, starX, starY, 4 + index % 4, colors.yellow, pulse);
+      }
+
       context.save();
       context.lineCap = "round";
       context.strokeStyle = colors.path;
       context.lineWidth = 12;
       context.shadowColor = colors.glow;
       context.shadowBlur = 18;
-
       config.worlds.forEach(function (world, index) {
-        var centerX = map.playerStart.x;
-        var centerY = map.playerStart.y;
-        var midX = (centerX + world.gate.x) / 2;
-        var midY = (centerY + world.gate.y) / 2;
+        var midX = (config.hub.playerStart.x + world.gate.x) / 2;
+        var midY = (config.hub.playerStart.y + world.gate.y) / 2;
         var offset = index % 2 ? 22 : -22;
         context.beginPath();
-        context.moveTo(centerX, centerY);
+        context.moveTo(config.hub.playerStart.x, config.hub.playerStart.y);
         context.quadraticCurveTo(midX + offset, midY - offset, world.gate.x, world.gate.y);
         context.stroke();
       });
+      context.restore();
 
+      config.hub.obstacles.forEach(function (obstacle, index) {
+        drawTree(context, obstacle.x, obstacle.y, 0.8 + index % 2 * 0.15, colors);
+      });
+
+      context.save();
+      context.fillStyle = colors.hub;
+      context.strokeStyle = colors.accent;
+      context.lineWidth = 4;
+      context.shadowColor = colors.glow;
+      context.shadowBlur = 22;
+      context.beginPath();
+      context.arc(config.hub.playerStart.x, config.hub.playerStart.y, 88, 0, Math.PI * 2);
+      context.fill();
+      context.stroke();
+      context.restore();
+
+      config.worlds.forEach(function (world) {
+        var explored = progress.exploredWorldIds.indexOf(world.id) !== -1;
+        var pulse = reducedMotion ? 1 : 0.94 + Math.sin(time / 520) * 0.06;
+        context.save();
+        context.translate(world.gate.x, world.gate.y);
+        context.scale(pulse, pulse);
+        context.shadowColor = colors.glow;
+        context.shadowBlur = world.id === currentWorldId ? 28 : 18;
+        context.fillStyle = colors.gateFill;
+        context.strokeStyle = explored ? colors.yellow : colors.accent;
+        context.lineWidth = 5;
+        context.beginPath();
+        context.arc(0, 0, 48, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+        context.shadowBlur = 0;
+        context.fillStyle = colors.text;
+        context.font = "700 20px " + colors.font;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillText(explored ? "✓" : world.title.charAt(0), 0, 1);
+        context.font = "600 12px " + colors.font;
+        var words = world.title.split(" ");
+        var split = words.length > 2 ? 1 : Math.max(1, words.length - 1);
+        context.fillText(words.slice(0, split).join(" "), 0, -68);
+        context.fillText(words.slice(split).join(" "), 0, -54);
+        context.restore();
+      });
+    }
+
+    function drawWorldBackdrop(context, map, colors, time, reducedMotion) {
+      var world = currentWorld();
+      var background = context.createLinearGradient(0, 0, map.width, map.height);
+      background.addColorStop(0, colors.page);
+      background.addColorStop(1, colors.section);
+      context.fillStyle = background;
+      context.fillRect(0, 0, map.width, map.height);
+
+      if (world.id === "helping-hands-island") {
+        context.save();
+        context.globalAlpha = 0.32;
+        context.fillStyle = colors.accent;
+        for (var wave = 0; wave < 6; wave += 1) {
+          context.beginPath();
+          context.ellipse(455, 350, 500 - wave * 28, 310 - wave * 20, 0, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.globalAlpha = 0.9;
+        context.fillStyle = colors.section;
+        context.beginPath();
+        context.ellipse(465, 350, 410, 250, -0.08, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      } else if (world.id === "skills-galaxy") {
+        context.save();
+        context.fillStyle = colors.page;
+        context.fillRect(0, 0, map.width, map.height);
+        for (var star = 0; star < 95; star += 1) {
+          var starX = (star * 137 + 41) % map.width;
+          var starY = (star * 83 + 29) % map.height;
+          var alpha = reducedMotion ? 0.62 : 0.35 + (Math.sin(time / 800 + star) + 1) * 0.24;
+          drawStar(context, starX, starY, 2 + star % 4, colors.yellow, alpha);
+        }
+        context.strokeStyle = colors.path;
+        context.globalAlpha = 0.7;
+        context.lineWidth = 2;
+        context.beginPath();
+        context.ellipse(480, 345, 210, 115, -0.2, 0, Math.PI * 2);
+        context.stroke();
+        context.beginPath();
+        context.ellipse(480, 345, 150, 78, 0.45, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+      } else {
+        for (var i = 0; i < 30; i += 1) {
+          var x = 35 + (i * 181) % (map.width - 70);
+          var y = 30 + (i * 127) % (map.height - 60);
+          drawStar(context, x, y, 3 + i % 3, colors.yellow,
+            reducedMotion ? 0.24 : 0.14 + (Math.sin(time / 950 + i) + 1) * 0.1);
+        }
+      }
+
+      context.save();
+      context.strokeStyle = colors.path;
+      context.lineWidth = 14;
+      context.lineCap = "round";
+      context.globalAlpha = 0.42;
+      context.beginPath();
+      context.moveTo(map.playerStart.x, map.playerStart.y);
+      context.bezierCurveTo(300, 360, 315, 295, 455, 315);
+      context.bezierCurveTo(600, 330, 655, 455, 755, 485);
+      context.stroke();
       context.restore();
     }
 
-    function drawGate(context, world, colors, time, reducedMotion, scale) {
-      var gate = world.gate;
-      var nearby = nearbyWorld() && nearbyWorld().id === world.id;
-      var pulse = reducedMotion ? 1 : 0.92 + Math.sin(time / 500) * 0.06;
+    function drawWorldSet(context, map, colors, time, reducedMotion) {
+      var world = currentWorld();
+
+      if (world.id === "education-kingdom") {
+        drawBuilding(context, 395, 180, 170, 125, colors, true);
+        context.fillStyle = colors.text;
+        context.font = "600 13px sans-serif";
+        context.textAlign = "center";
+        context.fillText("ADA University", 480, 330);
+        context.fillStyle = colors.card;
+        context.fillRect(695, 390, 125, 70);
+        context.strokeStyle = colors.path;
+        context.strokeRect(695, 390, 125, 70);
+        for (var book = 0; book < 5; book += 1) {
+          context.fillStyle = book % 2 ? colors.accent : colors.peach;
+          context.fillRect(705 + book * 21, 407, 15, 43);
+        }
+      } else if (world.id === "experience-world") {
+        drawBuilding(context, 400, 185, 165, 115, colors, false);
+        context.fillStyle = colors.accent;
+        context.fillRect(427, 205, 110, 38);
+        context.strokeStyle = colors.path;
+        context.strokeRect(427, 205, 110, 38);
+        for (var desk = 0; desk < 3; desk += 1) {
+          context.fillStyle = colors.card;
+          context.fillRect(670 + desk * 48, 405 + desk % 2 * 45, 34, 20);
+          context.fillStyle = colors.peach;
+          context.fillRect(675 + desk * 48, 425 + desk % 2 * 45, 4, 20);
+        }
+        drawPerson(context, 700, 500, colors, false);
+        drawPerson(context, 755, 510, colors, true);
+      } else if (world.id === "helping-hands-island") {
+        drawBuilding(context, 400, 190, 160, 115, colors, true);
+        context.fillStyle = colors.yellow;
+        context.fillRect(685, 430, 120, 10);
+        context.beginPath();
+        context.moveTo(680, 430);
+        context.lineTo(745, 385);
+        context.lineTo(810, 430);
+        context.closePath();
+        context.fill();
+        drawTree(context, 290, 430, 1.15, colors);
+        drawPerson(context, 700, 490, colors, false);
+        drawPerson(context, 770, 492, colors, true);
+      } else if (world.id === "innovation-lab") {
+        context.save();
+        context.strokeStyle = colors.accent;
+        context.globalAlpha = 0.55;
+        context.lineWidth = 3;
+        for (var circuit = 0; circuit < 7; circuit += 1) {
+          var circuitY = 125 + circuit * 68;
+          context.beginPath();
+          context.moveTo(230, circuitY);
+          context.lineTo(315, circuitY);
+          context.lineTo(350, circuitY + 25);
+          context.lineTo(395, circuitY + 25);
+          context.stroke();
+        }
+        context.restore();
+        context.fillStyle = colors.card;
+        context.fillRect(685, 195, 115, 75);
+        context.strokeStyle = colors.path;
+        context.strokeRect(685, 195, 115, 75);
+        context.fillStyle = colors.accent;
+        context.fillRect(715, 214, 55, 35);
+        drawPerson(context, 735, 350, colors, true);
+      } else if (world.id === "skills-galaxy") {
+        var planetX = reducedMotion ? 480 : 480 + Math.sin(time / 1800) * 12;
+        context.save();
+        context.shadowColor = colors.glow;
+        context.shadowBlur = 28;
+        context.fillStyle = colors.accent;
+        context.beginPath();
+        context.arc(planetX, 345, 42, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+        context.fillStyle = colors.peach;
+        context.beginPath();
+        context.arc(325, 210, 16, 0, Math.PI * 2);
+        context.arc(655, 460, 21, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      map.obstacles.forEach(function (obstacle, index) {
+        drawTree(context, obstacle.x, obstacle.y, 0.72 + index % 2 * 0.12, colors);
+      });
+    }
+
+    function drawObject(context, item, colors, time, isNearby, progress, scale) {
+      if (item.kind === "collectible" && progress.collectedItemIds.indexOf(item.itemId) !== -1) {
+        return;
+      }
 
       context.save();
-      context.translate(gate.x, gate.y);
-      context.scale(pulse, pulse);
+      context.translate(item.x, item.y);
+      var pulse = isNearby || item.kind === "collectible" || item.kind === "gate"
+        ? (time % 1000) / 1000
+        : 0;
+      var radius = isNearby ? 31 : 25;
       context.shadowColor = colors.glow;
-      context.shadowBlur = nearby ? 32 : 20;
+      context.shadowBlur = isNearby ? 28 : 14;
       context.fillStyle = colors.gateFill;
-      context.strokeStyle = colors.accent;
-      context.lineWidth = nearby ? 8 : 5;
+      context.strokeStyle = item.kind === "collectible" ? colors.yellow : colors.accent;
+      context.lineWidth = isNearby ? 4 : 2;
       context.beginPath();
-      context.arc(0, 0, 51, 0, Math.PI * 2);
+      context.arc(0, 0, radius + pulse * 2, 0, Math.PI * 2);
       context.fill();
       context.stroke();
       context.shadowBlur = 0;
-      context.strokeStyle = colors.path;
-      context.lineWidth = 2;
-      context.beginPath();
-      context.arc(0, 0, 39, 0, Math.PI * 2);
-      context.stroke();
+
+      if (item.kind === "collectible") {
+        drawStar(context, 0, 0, 15, colors.yellow, 1);
+      } else if (item.kind === "exit") {
+        context.fillStyle = colors.accent;
+        context.fillRect(-8, -12, 16, 24);
+        context.fillStyle = colors.text;
+        context.beginPath();
+        context.arc(3, 0, 1.5, 0, Math.PI * 2);
+        context.fill();
+      } else if (item.kind === "discovery") {
+        context.fillStyle = colors.peach;
+        context.fillRect(-12, -9, 24, 18);
+        context.strokeStyle = colors.text;
+        context.lineWidth = 1.5;
+        context.beginPath();
+        context.moveTo(-7, -3);
+        context.lineTo(7, -3);
+        context.moveTo(-7, 2);
+        context.lineTo(5, 2);
+        context.stroke();
+      } else {
+        context.fillStyle = colors.accent;
+        context.beginPath();
+        context.moveTo(0, -13);
+        context.lineTo(12, 0);
+        context.lineTo(0, 13);
+        context.lineTo(-12, 0);
+        context.closePath();
+        context.fill();
+        context.fillStyle = colors.text;
+        context.beginPath();
+        context.arc(0, 0, 3, 0, Math.PI * 2);
+        context.fill();
+      }
+
       context.fillStyle = colors.text;
-      context.font = "700 " + 14 / scale + "px sans-serif";
+      context.font = "700 " + 12 / scale + "px " + colors.font;
       context.textAlign = "center";
-      context.textBaseline = "middle";
-      context.fillText(world.title.charAt(0), 0, 1);
-      context.font = "600 " + 12 / scale + "px sans-serif";
-      var words = world.title.split(" ");
-      var split = words.length > 2 ? 1 : Math.max(1, words.length - 1);
-      var labelAbove = gate.y < map.playerStart.y;
-      context.fillText(words.slice(0, split).join(" "), 0, labelAbove ? -78 : 68);
-      context.fillText(words.slice(split).join(" "), 0, labelAbove ? -64 : 82);
+      context.textBaseline = "top";
+      context.fillText(item.label, 0, radius + 7);
       context.restore();
     }
 
     function drawPlayer(context, colors, time, reducedMotion, scale) {
       var stride = reducedMotion ? 0 : Math.sin(player.walkTime * 13) * 4;
-      var idleGlow = reducedMotion ? 19 : 18 + Math.sin(time / 320) * 3;
+      var glow = reducedMotion ? 19 : 18 + Math.sin(time / 320) * 3;
 
       context.save();
       context.translate(player.x, player.y);
       context.scale(1 / scale, 1 / scale);
       context.shadowColor = colors.glow;
-      context.shadowBlur = idleGlow;
+      context.shadowBlur = glow;
       context.fillStyle = colors.player;
       context.beginPath();
       context.ellipse(-6, 12 + stride, 4, 7, -0.2, 0, Math.PI * 2);
@@ -246,53 +545,63 @@
       context.restore();
     }
 
-    function draw(context, viewWidth, viewHeight, colors, time, reducedMotion) {
-      var scale = map.fitToView
+    function draw(context, viewWidth, viewHeight, colors, time, reducedMotion, progress) {
+      var map = currentMap();
+      var fitToView = map.fitToView === true;
+      var scale = fitToView
         ? Math.min(1, (viewWidth - 28) / map.width, (viewHeight - 28) / map.height)
         : 1;
-      var camera = map.fitToView
-        ? { x: 0, y: 0 }
-        : getCamera(viewWidth, viewHeight);
-      var offsetX = map.fitToView ? (viewWidth - map.width * scale) / 2 : 0;
-      var offsetY = map.fitToView ? (viewHeight - map.height * scale) / 2 : 0;
-      var background = context.createLinearGradient(0, 0, viewWidth, viewHeight);
-      background.addColorStop(0, colors.page);
-      background.addColorStop(1, colors.section);
-      context.fillStyle = background;
-      context.fillRect(0, 0, viewWidth, viewHeight);
+      var targetCamera = fitToView ? { x: 0, y: 0 } : getCamera(viewWidth, viewHeight);
+      var offsetX = fitToView ? (viewWidth - map.width * scale) / 2 : 0;
+      var offsetY = fitToView ? (viewHeight - map.height * scale) / 2 : 0;
 
+      if (reducedMotion) {
+        camera.x = targetCamera.x;
+        camera.y = targetCamera.y;
+      } else {
+        camera.x += (targetCamera.x - camera.x) * 0.16;
+        camera.y += (targetCamera.y - camera.y) * 0.16;
+      }
+
+      context.clearRect(0, 0, viewWidth, viewHeight);
       context.save();
       context.translate(offsetX, offsetY);
       context.scale(scale, scale);
       context.translate(-camera.x, -camera.y);
-      drawScenery(context, colors, time, reducedMotion);
-      drawPaths(context, colors);
 
-      context.save();
-      context.fillStyle = colors.hub;
-      context.strokeStyle = colors.accent;
-      context.lineWidth = 4;
-      context.shadowColor = colors.glow;
-      context.shadowBlur = 22;
-      context.beginPath();
-      context.arc(map.playerStart.x, map.playerStart.y, 88, 0, Math.PI * 2);
-      context.fill();
-      context.stroke();
-      context.restore();
+      if (!currentWorldId) {
+        drawHub(context, colors, time, reducedMotion, progress);
+      } else {
+        drawWorldBackdrop(context, map, colors, time, reducedMotion);
+        drawWorldSet(context, map, colors, time, reducedMotion);
+        var target = nearbyInteraction(progress);
+        (map.objects || []).forEach(function (item) {
+          drawObject(context, item, colors, time, target && target.id === item.id, progress, scale);
+        });
+      }
 
-      config.worlds.forEach(function (world) {
-        drawGate(context, world, colors, time, reducedMotion, scale);
-      });
       drawPlayer(context, colors, time, reducedMotion, scale);
       context.restore();
     }
 
-    return {
+    function getCamera(viewWidth, viewHeight) {
+      var map = currentMap();
+      return {
+        x: Math.max(0, Math.min(map.width - viewWidth, player.x - viewWidth / 2)),
+        y: Math.max(0, Math.min(map.height - viewHeight, player.y - viewHeight / 2))
+      };
+    }
+
+    game.world = {
       player: player,
       move: move,
       step: step,
-      reset: reset,
-      nearbyWorld: nearbyWorld,
+      enterWorld: enterWorld,
+      returnToHub: returnToHub,
+      reset: function () { returnToHub(); },
+      getCurrentWorld: currentWorld,
+      getCurrentWorldId: function () { return currentWorldId; },
+      getNearbyInteraction: nearbyInteraction,
       getCamera: getCamera,
       draw: draw
     };

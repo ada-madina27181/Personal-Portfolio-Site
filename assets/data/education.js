@@ -19,19 +19,12 @@ window.portfolioContent.education = [
     zone: "education",
     title: "ADA University",
     details: [
-      "School of IT and Engineering",
-      "Information Technology",
-      "2025 to 2030 (expected)"
+      "School of Information Technology and Engineering",
+      "Major: Information Technology",
+      "Started in 2025",
+      "State-funded education",
+      "University entrance score: 676"
     ],
-    order: 3,
-    photos: [
-      {
-        id: "resume-education-photo-01",
-        zone: "education",
-        src: "./assets/images/resume-education-01.jpg",
-        alt: "[ALT TEXT TO BE PROVIDED BY MADINA]",
-        available: false
-      }
-    ]
+    order: 3
   }
 ];

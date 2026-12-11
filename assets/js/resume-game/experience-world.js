@@ -14,7 +14,7 @@
     return element;
   }
 
-  function render(container) {
+  function render(container, mode) {
     var experiences = window.portfolioContent.experience;
     var challengeData = window.portfolioContent.resumeGame.challenges.find(function (item) {
       return item.id === "experience-coordination";
@@ -52,7 +52,9 @@
     scene.appendChild(createElement("span", "experience-world__scene-window"));
     scene.appendChild(createElement("span", "experience-world__scene-path"));
     scene.appendChild(createElement("span", "experience-world__scene-star"));
-    layout.appendChild(scene);
+    if (mode === "challenge") {
+      layout.appendChild(scene);
+    }
 
     var challenge = createElement("section", "experience-world__challenge");
     var challengeTitle = createElement("h4", "", "Match each responsibility to its program");
@@ -106,7 +108,9 @@
     if (completed) {
       feedback.textContent = "Challenge complete.";
     }
-    layout.appendChild(challenge);
+    if (mode === "challenge") {
+      layout.appendChild(challenge);
+    }
 
     check.addEventListener("click", function () {
       if (selects.some(function (select) { return !select.value; })) {
@@ -168,20 +172,12 @@
         });
         card.appendChild(detailList);
       }
-      if (entry.photos) {
-        entry.photos.forEach(function (photo) {
-          if (!photo.available) {
-            var slot = createElement("figure", "experience-world__photo-slot");
-            slot.appendChild(createElement("span", "", "Photo slot"));
-            slot.appendChild(createElement("code", "", photo.src.split("/").pop()));
-            card.appendChild(slot);
-          }
-        });
-      }
       discovery.appendChild(card);
     });
 
-    layout.appendChild(discovery);
+    if (mode === "discovery") {
+      layout.appendChild(discovery);
+    }
     container.appendChild(layout);
   }
 

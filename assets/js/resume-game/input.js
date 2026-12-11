@@ -26,7 +26,7 @@
       touchVector = { x: 0, y: 0 };
       activePointer = null;
       if (thumb) {
-        thumb.style.transform = "translate(0, 0)";
+        thumb.style.transform = "translate(-50%, -50%)";
       }
     }
 
@@ -109,7 +109,7 @@
       touchVector.y = Math.abs(y) < 7 ? 0 : y / maxTravel;
 
       if (thumb) {
-        thumb.style.transform = "translate(" + x + "px, " + y + "px)";
+        thumb.style.transform = "translate(calc(-50% + " + x + "px), calc(-50% + " + y + "px))";
       }
 
       if (isReducedMotion() && Date.now() >= nextStepTime) {
@@ -135,7 +135,7 @@
       activePointer = null;
       touchVector = { x: 0, y: 0 };
       if (thumb) {
-        thumb.style.transform = "translate(0, 0)";
+        thumb.style.transform = "translate(-50%, -50%)";
       }
     }
 

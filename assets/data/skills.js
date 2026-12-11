@@ -3,25 +3,25 @@ window.portfolioContent.skills = [
   {
     id: "technical-skills",
     zone: "skills",
-    label: "Technical",
+    label: "Technical Skills",
     items: ["Python", "HTML/CSS", "Git/GitHub", "Digital Logic", "Robotics", "AI Fundamentals"]
   },
   {
     id: "communication-collaboration",
     zone: "skills",
-    label: "Communication and collaboration",
+    label: "Communication & Collaboration",
     items: ["Communication", "Teamwork", "Public Speaking", "Teaching", "Collaboration"]
   },
   {
     id: "organization-leadership",
     zone: "skills",
-    label: "Organization and leadership",
+    label: "Organization & Leadership",
     items: ["Project Coordination", "Event Organization", "Time Management", "Team Coordination", "Responsibility"]
   },
   {
     id: "personal-skills",
     zone: "skills",
-    label: "Personal",
+    label: "Personal Skills",
     items: ["Problem-Solving", "Critical Thinking", "Creativity", "Adaptability", "Continuous Learning"]
   },
   {
@@ -29,11 +29,5 @@ window.portfolioContent.skills = [
     zone: "skills",
     label: "Languages",
     items: ["Azerbaijani", "English", "Turkish"]
-  },
-  {
-    id: "areas-of-interest",
-    zone: "skills",
-    label: "Interested in",
-    items: ["Artificial Intelligence", "Cybersecurity", "Full-Stack Development"]
   }
 ];

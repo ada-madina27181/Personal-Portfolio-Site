@@ -6,23 +6,24 @@
   function create(root, canvas, quickResume, announce) {
     var pauseDialog = root.querySelector('[data-game-dialog="pause"]');
     var quickResumeDialog = root.querySelector('[data-game-dialog="quick-resume"]');
-    var gateDialog = root.querySelector('[data-game-dialog="gate"]');
-    var gateTitle = root.querySelector("[data-game-gate-title]");
+    var interactionDialog = root.querySelector('[data-game-dialog="gate"]');
+    var finalDialog = root.querySelector('[data-game-dialog="final"]');
+    var interactionTitle = root.querySelector("[data-game-gate-title]");
     var worldContent = root.querySelector("[data-game-world-content]");
     var mode = "start";
     var quickResumeReturn = null;
-    var gateReturn = null;
-    var pauseReturnTrigger = null;
+    var interactionReturn = null;
 
-    if (!pauseDialog || !quickResumeDialog || !gateDialog || !gateTitle) {
+    if (!pauseDialog || !quickResumeDialog || !interactionDialog || !finalDialog ||
+      !interactionTitle || !worldContent) {
       throw new Error("Resume game dialogs are missing.");
     }
 
-    if (typeof pauseDialog.showModal !== "function" ||
-      typeof quickResumeDialog.showModal !== "function" ||
-      typeof gateDialog.showModal !== "function") {
-      throw new Error("This browser does not support accessible game dialogs.");
-    }
+    [pauseDialog, quickResumeDialog, interactionDialog, finalDialog].forEach(function (dialog) {
+      if (typeof dialog.showModal !== "function") {
+        throw new Error("This browser does not support accessible game dialogs.");
+      }
+    });
 
     function closeIfOpen(dialog) {
       if (dialog.open) {
@@ -61,20 +62,27 @@
       }
 
       var returnMode = mode;
+      var returnInteraction = null;
       if (pauseDialog.open) {
-        pauseReturnTrigger = trigger;
         closeIfOpen(pauseDialog);
         returnMode = "paused";
-        mode = "paused";
+      } else if (interactionDialog.open) {
+        closeIfOpen(interactionDialog);
+        returnMode = "interaction";
+        returnInteraction = interactionReturn;
+      } else if (finalDialog.open) {
+        closeIfOpen(finalDialog);
+        returnMode = "final";
       } else if (mode === "playing") {
         game.engine.pause();
-        mode = "quick-resume";
         returnMode = "playing";
       }
 
+      mode = "quick-resume";
       quickResumeReturn = {
         mode: returnMode,
-        trigger: trigger
+        trigger: trigger,
+        interaction: returnInteraction
       };
       quickResume.render();
       quickResumeDialog.showModal();
@@ -99,9 +107,20 @@
       } else if (returnState.mode === "paused") {
         mode = "paused";
         pauseDialog.showModal();
-        var trigger = pauseReturnTrigger || root.querySelector('[data-game-action="resume"]');
-        trigger.focus();
-        pauseReturnTrigger = null;
+        pauseDialog.querySelector('[data-game-action="resume"]').focus();
+      } else if (returnState.mode === "interaction") {
+        mode = "interaction";
+        interactionReturn = returnState.interaction;
+        interactionDialog.showModal();
+        if (returnState.trigger) {
+          returnState.trigger.focus();
+        }
+      } else if (returnState.mode === "final") {
+        mode = "final";
+        finalDialog.showModal();
+        if (returnState.trigger) {
+          returnState.trigger.focus();
+        }
       } else {
         mode = "start";
         if (returnState.trigger) {
@@ -111,52 +130,84 @@
       announce("Quick Resume closed.");
     }
 
-    function openGate(world) {
-      if (!world) {
-        return;
-      }
-      gateReturn = {
-        mode: mode,
-        focusTarget: canvas
-      };
-      mode = "gate";
-      gateTitle.textContent = world.title;
+    function renderInteraction(world, target) {
       if (world.id === "education-kingdom" && game.educationWorld) {
-        game.educationWorld.render(worldContent);
+        game.educationWorld.render(worldContent, target.kind);
       } else if (world.id === "experience-world" && game.experienceWorld) {
-        game.experienceWorld.render(worldContent);
+        game.experienceWorld.render(worldContent, target.kind);
+      } else if (world.id === "helping-hands-island" && game.volunteeringWorld) {
+        game.volunteeringWorld.render(worldContent, target.kind);
+      } else if (world.id === "innovation-lab" && game.projectWorld) {
+        game.projectWorld.render(worldContent, target.kind, target.challengeId);
+      } else if (world.id === "skills-galaxy" && game.skillsWorld) {
+        game.skillsWorld.render(worldContent, target.kind, target.challengeId);
       } else {
-        worldContent.replaceChildren();
-        var placeholder = document.createElement("p");
-        placeholder.textContent = "This world will open in a later milestone.";
-        worldContent.appendChild(placeholder);
+        throw new Error("Resume game content is missing for " + world.id + ".");
       }
-      gateDialog.showModal();
-      gateDialog.querySelector('[data-game-action="close-gate"]').focus();
-      announce(world.title + " opened.");
     }
 
-    function closeGate() {
-      if (!gateDialog.open) {
+    function openInteraction(world, target) {
+      if (!world || !target) {
         return;
       }
-      closeIfOpen(gateDialog);
-      var returnState = gateReturn || { mode: "playing", focusTarget: canvas };
-      gateReturn = null;
-      if (returnState.mode === "playing" || returnState.mode === "gate") {
+      interactionReturn = { mode: mode, focusTarget: canvas };
+      mode = "interaction";
+      interactionTitle.textContent = target.label || world.title;
+      renderInteraction(world, target);
+      interactionDialog.showModal();
+      interactionDialog.querySelector('[data-game-action="close-gate"]').focus();
+      announce((target.kind === "challenge" ? "Challenge opened: " : "Discovery opened: ") +
+        (target.label || world.title) + ".");
+    }
+
+    function closeInteraction() {
+      if (!interactionDialog.open) {
+        return;
+      }
+      closeIfOpen(interactionDialog);
+      var returnState = interactionReturn || { mode: "playing", focusTarget: canvas };
+      interactionReturn = null;
+      if (returnState.mode === "playing" || returnState.mode === "interaction") {
         mode = "playing";
         game.engine.resume();
         returnState.focusTarget.focus({ preventScroll: true });
       } else {
         mode = returnState.mode;
       }
+      announce("Returned to the game.");
+    }
+
+    function showFinal() {
+      if (finalDialog.open) {
+        return;
+      }
+      if (interactionDialog.open || quickResumeDialog.open || pauseDialog.open) {
+        return;
+      }
+      mode = "final";
+      game.engine.pause();
+      finalDialog.showModal();
+      finalDialog.querySelector('[data-game-action="final-return"]').focus();
+      announce("All five worlds have been explored.");
+    }
+
+    function returnFromFinal() {
+      if (!finalDialog.open) {
+        return;
+      }
+      closeIfOpen(finalDialog);
+      mode = "playing";
+      game.engine.returnToHub();
+      game.engine.resume();
+      focusCanvas();
       announce("Returned to the hub.");
     }
 
     function closeAll() {
       closeIfOpen(pauseDialog);
       closeIfOpen(quickResumeDialog);
-      closeIfOpen(gateDialog);
+      closeIfOpen(interactionDialog);
+      closeIfOpen(finalDialog);
     }
 
     function focusAfterReset(startButton) {
@@ -169,7 +220,8 @@
 
     root.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && mode === "playing" &&
-        !pauseDialog.open && !quickResumeDialog.open && !gateDialog.open) {
+        !pauseDialog.open && !quickResumeDialog.open &&
+        !interactionDialog.open && !finalDialog.open) {
         event.preventDefault();
         showPause();
       }
@@ -183,9 +235,13 @@
       event.preventDefault();
       closeQuickResume();
     });
-    gateDialog.addEventListener("cancel", function (event) {
+    interactionDialog.addEventListener("cancel", function (event) {
       event.preventDefault();
-      closeGate();
+      closeInteraction();
+    });
+    finalDialog.addEventListener("cancel", function (event) {
+      event.preventDefault();
+      returnFromFinal();
     });
 
     return {
@@ -195,8 +251,10 @@
       resume: resume,
       openQuickResume: openQuickResume,
       closeQuickResume: closeQuickResume,
-      openGate: openGate,
-      closeGate: closeGate,
+      openInteraction: openInteraction,
+      closeInteraction: closeInteraction,
+      showFinal: showFinal,
+      returnFromFinal: returnFromFinal,
       closeAll: closeAll,
       focusAfterReset: focusAfterReset
     };

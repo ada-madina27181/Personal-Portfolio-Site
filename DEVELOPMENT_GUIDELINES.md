@@ -5,7 +5,7 @@
 
 ## 1. Purpose and status
 
-This document is the technical rulebook for the static portfolio. The approved requirements from `PERSONAL_PROFILE.md` and `WEBSITE_DESIGN_BRIEF.md` are binding. The six A LITTLE UNIVERSE OF ME milestones are approved for staged implementation; after each milestone, stop for Madina's review and wait for **continue** before proceeding.
+This document is the technical rulebook for the static portfolio. The approved requirements from `PERSONAL_PROFILE.md` and `WEBSITE_DESIGN_BRIEF.md` are binding. Implement the complete A LITTLE UNIVERSE OF ME game in the existing About Me section and verify the full experience without changing unrelated pages.
 
 The website is a static portfolio intended for GitHub Pages. This document does not authorize README changes, configuration changes, dependency installation, commits, or pushes.
 
@@ -87,6 +87,11 @@ Keep the four HTML pages at the repository root so GitHub Pages can find `index.
         engine.js
         quick-resume.js
         panels.js
+        education-world.js
+        experience-world.js
+        volunteering-world.js
+        project-world.js
+        skills-world.js
         ui.js
     data/
       home.js
@@ -177,7 +182,7 @@ In simple terms, each topic has a small JavaScript file containing editable data
 
 Live Server is the recommended development environment. Confirm the same content and scripts work on GitHub Pages. Direct browser opening is an extra smoke test; do not add a backend or build step to support it.
 
-Data files contain content and references only. Page layout and interaction scripts read the data and render it into reusable templates. Adding an item should not require editing layout code. Every game/reusable content entry has a stable `id` and a `zone` set to exactly one of `education`, `experience`, `volunteering`, `skills`, `projects`, or `dreams`. About-only narrative, interest, and values copy lives in separate `about-*.js` data files and is not game/reusable entry data, so it does not receive a zone. The About portrait and interest-card photo paths are also stored in those About data files as relative paths; they remain page-only media. Keep the existing zone-tagged education, experience, volunteering, skills, and vision data available for future Interactive Resume work without rendering it as About page content. The Home introduction is a top-level string, not a zone entry, because `home` is not an allowed zone. Keep only the three approved projects in project data; the Projects page is outside the current About Me update.
+Data files contain content and references only. Page layout and interaction scripts read the data and render it into reusable templates. Adding an item should not require editing layout code. Every game/reusable content entry has a stable `id` and a `zone` set to exactly one of `education`, `experience`, `volunteering`, `skills`, `projects`, or `dreams`. About-only narrative, interest, and values copy lives in separate `about-*.js` data files and is not game/reusable entry data, so it does not receive a zone. The About portrait and interest-card photo paths are also stored in those About data files as relative paths; they remain page-only media. The game and Quick Resume use the zone-tagged education, experience, volunteering, skills, and project data; do not duplicate personal facts in game logic. The Home introduction is a top-level string, not a zone entry, because `home` is not an allowed zone. Keep only the three approved projects in project data; the Projects page itself is outside the current About Me update.
 
 ### Approved content record fields
 
@@ -224,7 +229,7 @@ If a sample is needed before real content exists, use only a clearly marked fake
 
 ## 7. Interactive resume: technical approach
 
-Keep **A LITTLE UNIVERSE OF ME** within About Me. Implement only the current user-approved milestone, then stop for review.
+Keep **A LITTLE UNIVERSE OF ME** within About Me. Implement the complete five-world game only in the existing universe section; leave the rest of About Me and all other pages unchanged.
 
 - Use plain deferred scripts under `assets/js/resume-game/`, each with one responsibility: input, save state, hub/world drawing, engine and animation loop, Quick Resume rendering, and interface controls. Share data through `window.portfolioContent`; do not use modules, `fetch()`, frameworks, or a build step.
 - Keep five world definitions, discovery references, challenge definitions, collectible item IDs, and photo slots in data files. World/discovery records use stable IDs and an approved `zone`; personal text remains in the existing topic data. Quick Resume reads those same data records and remains available from the start screen and game UI.
@@ -235,7 +240,7 @@ Keep **A LITTLE UNIVERSE OF ME** within About Me. Implement only the current use
 - Make controls keyboard-operable with visible focus. Use semantic dialogs/panels; restore focus to the opening control; announce world changes, collected items, hints, and opened panels. Keep Quick Resume usable without play.
 - Render missing photo slots as neutral placeholders without requesting unavailable files. Keep the approved alt-text placeholder until Madina supplies exact alt text.
 - Pause the `requestAnimationFrame` loop when the tab is hidden. Handle canvas resize and high-DPI rendering. Respect `prefers-reduced-motion` with reduced animation and discrete movement.
-- Keep challenges short, intuitive, non-timed, and non-punishing; never add a fail state or lock personal information behind progress. Later worlds and challenge mechanics are implemented only in their assigned milestone.
+- Keep challenges short, intuitive, non-timed, and non-punishing; never add a fail state or lock personal information behind progress. Include all five playable worlds, three Innovation Lab challenges, collectibles, badges, Quick Resume, and the final scene in the complete implementation.
 
 ## 8. Theme system — implementation rules
 
@@ -306,7 +311,7 @@ GitHub Pages serves static files and does not process or securely deliver form s
 
 ## 12. Pre-commit testing checklist
 
-Before each milestone commit, Madina should review the changed pages and the developer/AI agent should report the results of this checklist:
+Before requesting review or making a commit, check the changed pages and report the results of this checklist:
 
 - [ ] Each page opens without a blank screen or obvious layout break.
 - [ ] No JavaScript errors appear in the browser console.
@@ -331,35 +336,35 @@ Record which items were tested and any known limitations; do not report an unrun
 
 ### Commit rules
 
-- Make small, meaningful commits after a coherent milestone rather than one large final commit.
+- Make small, meaningful commits after coherent changes rather than one large final commit.
 - Suggested format: `type: short description` (for example, `docs: add development guidelines` or `feat: add responsive navigation`).
 - Before each commit, review changed files and run the testing checklist.
-- **The AI agent must never commit or push.** The agent should tell Madina when a milestone is ready, suggest a commit message, explain the commands, and wait for Madina to run them.
+- **The AI agent must never commit or push.** The agent should tell Madina when the requested work is ready, suggest a commit message only if useful, and leave all Git commands to Madina.
 - Do not stage unrelated files. Do not commit credentials, tokens, private data, unapproved photos, or unfinished fake content.
 
 Beginner command pattern (Madina runs commands herself, from the repository folder):
 
 1. `git status` — see which files changed.
-2. `git add <file-or-folder>` — stage only the intended milestone files.
+2. `git add <file-or-folder>` — stage only the intended files.
 3. `git status` — confirm the staged list.
-4. `git commit -m "type: short description"` — save the milestone locally.
+4. `git commit -m "type: short description"` — save the changes locally.
 5. `git push origin <branch-name>` — send the commit to GitHub after reviewing it.
 
 Do not run these commands for Madina. The branch and remote name must be checked rather than assumed.
 
-### Suggested milestone sequence
+### Suggested project sequence
 
 1. Confirm the approved repository name, public visibility, and documentation.
 2. Create the basic static page shells and shared navigation/footer.
 3. Add the approved theme variables, toggle, and typography.
 4. Complete the responsive Home page with approved text and portrait.
-5. Implement the six A LITTLE UNIVERSE OF ME milestones one at a time, waiting for Madina's review between milestones.
+5. Implement and test the complete A LITTLE UNIVERSE OF ME game in the existing About section.
 6. Add the three approved project cards and genuine supplied images.
 7. Add the approved Contact layout and, only after approval, form delivery service.
 8. Complete accessibility, responsive, image, and browser testing.
 9. Finalize the README, deployment check, and complete AI chat export.
 
-Treat each as a possible commit point, not permission to proceed without Madina's review.
+Treat each as a possible commit point. Madina performs all Git commands herself.
 
 ### GitHub Pages deployment (beginner overview)
 
@@ -398,7 +403,7 @@ Do not modify `README.md` as part of this planning task.
 - After approval, implement only that stage; do not expand scope or make large unrequested changes.
 - Explain what changed and how it was checked in simple language.
 - Stop after each stage and wait for Madina's review and explicit approval before starting the next stage.
-- When a meaningful milestone is ready, state that it is ready, suggest a commit message, and explain the Git commands for Madina to run. Never commit or push.
+- When requested work is ready, report what changed and how it was tested. Never commit or push.
 - Keep a complete export of the actual AI development conversation in Markdown at regular milestones and at project completion, as required by the course.
 - The export must contain the real development conversation. Never invent, reconstruct, fabricate, or present a summary as the full transcript.
 - Before saving or publishing an export, check for passwords, tokens, or other sensitive material. If the real conversation contains private or sensitive information that conflicts with the full-export requirement, stop and ask Madina how to handle it; do not silently alter it or publish it.

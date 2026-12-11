@@ -26,28 +26,6 @@
       parent.appendChild(list);
     }
 
-    function appendPhotoSlots(parent, photos) {
-      if (!photos || !photos.length) {
-        return;
-      }
-
-      var gallery = element("div", "resume-game__photo-slots");
-      photos.forEach(function (photo) {
-        var slot = element("figure", "resume-game__photo-slot");
-        if (photo.available) {
-          var image = element("img", "resume-game__photo");
-          image.src = photo.src;
-          image.alt = photo.alt;
-          slot.appendChild(image);
-        } else {
-          slot.appendChild(element("span", "resume-game__photo-placeholder", "Photo slot"));
-          slot.appendChild(element("code", "resume-game__photo-filename", photo.src.split("/").pop()));
-        }
-        gallery.appendChild(slot);
-      });
-      parent.appendChild(gallery);
-    }
-
     function appendEntry(parent, entry) {
       var card = element("article", "resume-game__resume-card");
       card.appendChild(element("h4", "", entry.title || entry.label));
@@ -67,9 +45,6 @@
 
       appendList(card, entry.details);
 
-      if (entry.photos) {
-        appendPhotoSlots(card, entry.photos);
-      }
       if (entry.videoUrl) {
         var video = element("a", "resume-game__video-link", entry.videoTitle);
         video.href = entry.videoUrl;

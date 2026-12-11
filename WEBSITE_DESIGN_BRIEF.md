@@ -237,16 +237,9 @@ Each world has its own landscape, a playable challenge, a discovery panel with a
 - Project videos and any future project photos remain in the game data as media references/slots. Do not change the Projects page as part of this game.
 - Do not write, invent, rephrase, or polish public-facing personal text. Use only Madina's provided facts and approved data; alt text remains a placeholder until she supplies it.
 
-### Approved implementation milestones
+### Complete-game delivery
 
-1. **Engine and shell:** start screen; canvas loop; keyboard/touch input; animated player; collision and camera; pause menu; save-system and quest-tracker skeletons; empty hub with five gates; complete data-driven Quick Resume; zone/discovery/challenge/photo-slot data structure. Update this brief and `DEVELOPMENT_GUIDELINES.md`.
-2. **Hub visual identity and World 1:** complete Education Kingdom and its milestone-order challenge.
-3. **World 2:** complete Experience World.
-4. **World 3:** complete Helping Hands Island, volunteering gallery, and lightbox.
-5. **World 4:** complete Innovation Lab and the three project challenges.
-6. **World 5 and finish:** complete Skills Galaxy, XP, badges, final scene, progress saving, mobile and accessibility/reduced-motion passes, and full-flow tests.
-
-After each milestone, stop for Madina's review and wait for **continue** before starting the next one. Do not commit or push.
+Implement the complete five-world experience as one playable feature in the existing About Me universe section. Keep the hub, world maps, challenges, discoveries, photo slots, Quick Resume, save state, and final scene data-driven. After implementation, verify the full gameplay flow, responsive layouts, both themes, keyboard and touch controls, and reduced-motion behavior. Do not modify Home, Projects, or Contact for this game, and do not commit or push.
 
 ## 9. Motion, responsive behavior, and accessibility
 
@@ -387,7 +380,7 @@ The six-zone names above are legacy examples only. Use the reserved five-world f
 - Game progress: explored-world IDs, completed-challenge IDs, collected-item IDs, XP, and badge IDs in `localStorage` only; work in memory when storage is unavailable.
 - Game accessibility: keyboard and touch movement, labeled controls, restored focus, screen-reader announcements, visible hints, theme contrast, and a reduced-motion mode.
 - Game visual direction: code-drawn lilac universe with a glowing animated character, soft paths, clouds, flowers, trees, and world-specific scenes; no stock, downloaded, or generated game imagery.
-- Game delivery: six user-reviewed milestones; do not proceed to a later milestone until Madina says **continue**.
+- Game delivery: the complete five-world experience, tested as one feature in the existing About Me universe section.
 - Responsive breakpoints, photo preparation targets, and image naming convention.
 - Project labels: **Project 1 = Logic Gates**, **Project 2 = Hour of AI**, **Project 3 = Robotics**.
 
@@ -400,7 +393,7 @@ The six-zone names above are legacy examples only. Use the reserved five-world f
 
 ## 13. Scope boundary
 
-The six game milestones are approved as a staged implementation in the existing About Me universe section. Implement only the current milestone, then stop for Madina's review and wait for **continue**. Do not modify Home, Projects, or Contact for the game. Do not create generated or stock images, and do not commit or push.
+The complete five-world game belongs in the existing About Me universe section. Keep the rest of About Me and all other pages unchanged. Do not create generated or stock images, and do not commit or push.
 
 ## 14. Approved updated visual direction: dreamy lavender global look
 

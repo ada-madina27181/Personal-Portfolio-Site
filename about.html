@@ -35,6 +35,9 @@
   <script defer src="./assets/js/resume-game/panels.js"></script>
   <script defer src="./assets/js/resume-game/education-world.js"></script>
   <script defer src="./assets/js/resume-game/experience-world.js"></script>
+  <script defer src="./assets/js/resume-game/volunteering-world.js"></script>
+  <script defer src="./assets/js/resume-game/project-world.js"></script>
+  <script defer src="./assets/js/resume-game/skills-world.js"></script>
   <script defer src="./assets/js/resume-game/ui.js"></script>
 </head>
 <body data-page="about">
@@ -125,7 +128,7 @@
           <h3 id="resume-game-title">A Little Universe of Me</h3>
           <p class="resume-game__subtitle">Every star tells a part of my journey.</p>
           <p class="resume-game__instructions" id="resume-game-instructions">
-            Use WASD or arrow keys to move. With reduced motion, press a direction for one step. Press Space or E near a gate to interact. Press Escape to pause. On touch screens, drag the joystick and tap Interact.
+            Use WASD or arrow keys to move. With reduced motion, press a direction for one step. Press Space or E near an object to interact. Press Escape to pause. On touch screens, drag the joystick and tap Interact.
           </p>
           <div class="resume-game__start-actions">
             <button class="button button--primary" type="button" data-game-action="start">Start Journey</button>
@@ -143,7 +146,11 @@
               <p class="resume-game__eyebrow">Quest tracker</p>
               <p data-game-quest>Walk to a gate and press E or Space when close.</p>
             </div>
-            <p class="resume-game__progress">Worlds explored: <span data-game-world-count>0</span> of 5</p>
+            <div class="resume-game__progress-group">
+              <p class="resume-game__progress">Worlds explored: <span data-game-world-count>0</span> of 5</p>
+              <p class="resume-game__progress">XP: <span data-game-xp>0</span></p>
+              <p class="resume-game__progress">Badges: <span data-game-badge-count>0</span> of 5</p>
+            </div>
           </div>
           <div class="resume-game__toolbar" aria-label="Game controls">
             <button class="button button--secondary" type="button" data-game-action="quick-resume">Quick Resume</button>
@@ -201,10 +208,20 @@
         <dialog class="resume-game__dialog" data-game-dialog="gate" aria-labelledby="resume-gate-title">
           <div class="resume-game__dialog-header">
             <h3 id="resume-gate-title" data-game-gate-title></h3>
+            <button class="resume-game__close" type="button" data-game-action="quick-resume">Quick Resume</button>
             <button class="resume-game__close" type="button" data-game-action="close-gate">Close</button>
           </div>
-          <div data-game-world-content>
-            <p>This world will open in a later milestone.</p>
+          <div data-game-world-content></div>
+        </dialog>
+
+        <dialog class="resume-game__dialog resume-game__final" data-game-dialog="final" aria-labelledby="resume-final-title">
+          <div class="resume-game__final-constellation" aria-hidden="true">
+            <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span>
+          </div>
+          <h3 id="resume-final-title">You've explored my journey. But this is only the beginning.</h3>
+          <div class="resume-game__dialog-actions">
+            <button class="button button--primary" type="button" data-game-action="final-return">Return to Map</button>
+            <button class="button button--secondary" type="button" data-game-action="quick-resume">Quick Resume</button>
           </div>
         </dialog>
       </div>

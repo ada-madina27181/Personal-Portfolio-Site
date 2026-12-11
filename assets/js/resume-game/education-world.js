@@ -14,7 +14,7 @@
     return element;
   }
 
-  function render(container) {
+  function render(container, mode) {
     var education = window.portfolioContent.education;
     if (!Array.isArray(education) || education.length !== 3) {
       throw new Error("Education Kingdom data is incomplete.");
@@ -30,6 +30,9 @@
     var instructions = createElement("p", "education-world__instructions",
       "Use Move up and Move down to arrange the milestones.");
     challenge.appendChild(instructions);
+    var completed = game.save.getProgress().completedChallengeIds.indexOf(
+      "education-milestone-order"
+    ) !== -1;
 
     var list = createElement("ol", "education-world__sequence");
     list.setAttribute("aria-label", "Education milestone order");
@@ -54,13 +57,13 @@
         var controls = createElement("div", "education-world__step-controls");
         var up = createElement("button", "education-world__move", "Move up");
         up.type = "button";
-        up.disabled = index === 0;
+        up.disabled = completed || index === 0;
         up.dataset.direction = "up";
         up.setAttribute("aria-label", "Move " + item.title + " up");
 
         var down = createElement("button", "education-world__move", "Move down");
         down.type = "button";
-        down.disabled = index === shuffled.length - 1;
+        down.disabled = completed || index === shuffled.length - 1;
         down.dataset.direction = "down";
         down.setAttribute("aria-label", "Move " + item.title + " down");
 
@@ -108,15 +111,20 @@
     var actions = createElement("div", "education-world__actions");
     var check = createElement("button", "button button--primary", "Check Order");
     check.type = "button";
+    check.disabled = completed;
 
     var hint = createElement("button", "button button--secondary", "Hint");
     hint.type = "button";
+    hint.disabled = completed;
 
     actions.appendChild(check);
     actions.appendChild(hint);
     challenge.appendChild(list);
     challenge.appendChild(actions);
     challenge.appendChild(feedback);
+    if (completed) {
+      feedback.textContent = "Challenge complete.";
+    }
 
     check.addEventListener("click", function () {
       var correct = shuffled.every(function (item, index) {
@@ -162,22 +170,10 @@
         listDetails.appendChild(createElement("li", "", detail));
       });
       card.appendChild(listDetails);
-
-      if (entry.photos && entry.photos.length) {
-        entry.photos.forEach(function (photo) {
-          if (!photo.available) {
-            var slot = createElement("figure", "education-world__photo-slot");
-            slot.appendChild(createElement("span", "", "Photo slot"));
-            slot.appendChild(createElement("code", "", photo.src.split("/").pop()));
-            card.appendChild(slot);
-          }
-        });
-      }
       discovery.appendChild(card);
     });
 
-    layout.appendChild(challenge);
-    layout.appendChild(discovery);
+    layout.appendChild(mode === "challenge" ? challenge : discovery);
     container.appendChild(layout);
   }
 

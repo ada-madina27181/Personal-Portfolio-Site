@@ -6,7 +6,8 @@
   function create(canvas, joystick, thumb, options) {
     var config = window.portfolioContent.resumeGame;
     var context = canvas.getContext("2d");
-    var world = game.world.create(config);
+    game.world.create(config);
+    var world = game.world;
     var width = 0;
     var height = 0;
     var pixelRatio = 1;
@@ -14,7 +15,7 @@
     var loopEnabled = false;
     var gameEnabled = false;
     var lastFrameTime = 0;
-    var nearbyWorldId = null;
+    var nearbyKey = null;
     var reducedMotion = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)")
       : { matches: false };
@@ -33,6 +34,7 @@
         peach: styles.getPropertyValue("--color-peach").trim(),
         yellow: styles.getPropertyValue("--color-yellow").trim(),
         text: styles.getPropertyValue("--color-text").trim(),
+        font: window.getComputedStyle(document.body).fontFamily,
         path: styles.getPropertyValue("--color-orbit").trim(),
         glow: styles.getPropertyValue("--color-sparkle-glow").trim(),
         gateFill: styles.getPropertyValue("--color-section-surface").trim(),
@@ -42,12 +44,16 @@
       };
     }
 
-    function updateNearbyWorld() {
-      var nearby = world.nearbyWorld();
-      var id = nearby ? nearby.id : null;
-      if (id !== nearbyWorldId) {
-        nearbyWorldId = id;
-        options.onNearbyWorldChange(nearby);
+    function nearbyInteraction() {
+      return world.getNearbyInteraction(game.save.getProgress());
+    }
+
+    function updateNearbyInteraction() {
+      var nearby = nearbyInteraction();
+      var key = nearby ? nearby.kind + ":" + nearby.id : null;
+      if (key !== nearbyKey) {
+        nearbyKey = key;
+        options.onNearbyInteractionChange(nearby);
       }
     }
 
@@ -55,9 +61,9 @@
       if (!width || !height) {
         return;
       }
-      context.clearRect(0, 0, width, height);
-      world.draw(context, width, height, themeColors(), time, reducedMotion.matches);
-      updateNearbyWorld();
+      var progress = game.save.getProgress();
+      world.draw(context, width, height, themeColors(), time, reducedMotion.matches, progress);
+      updateNearbyInteraction();
     }
 
     function animationTick(time) {
@@ -100,6 +106,10 @@
       }
     }
 
+    function dispatchProgress() {
+      window.dispatchEvent(new CustomEvent("resume-game-progress"));
+    }
+
     function resize() {
       var bounds = canvas.getBoundingClientRect();
       if (!bounds.width || !bounds.height) {
@@ -136,28 +146,61 @@
       startLoop();
     }
 
-    function stop() {
-      pause();
-      world.reset();
-      nearbyWorldId = null;
+    function returnToHub() {
+      var previousWorld = world.returnToHub();
+      nearbyKey = null;
+      options.onWorldChange(null, previousWorld);
       renderFrame(window.performance.now());
     }
 
     function resetPlayer() {
-      world.reset();
-      nearbyWorldId = null;
+      var previousWorld = world.returnToHub();
+      nearbyKey = null;
+      options.onWorldChange(null, previousWorld);
       renderFrame(window.performance.now());
-      options.onNearbyWorldChange(null);
+    }
+
+    function stop() {
+      pause();
+      resetPlayer();
     }
 
     function interact() {
-      var nearby = world.nearbyWorld();
+      var nearby = nearbyInteraction();
       if (!nearby) {
-        options.onHint("Move closer to a world gate to interact.");
+        options.onHint("Move closer to an object to interact.");
         return null;
       }
+
+      if (nearby.kind === "gate") {
+        var enteredWorld = world.enterWorld(nearby.worldId);
+        game.save.exploreWorld(enteredWorld.id);
+        options.onWorldChange(enteredWorld, null);
+        dispatchProgress();
+        renderFrame(window.performance.now());
+        return nearby;
+      }
+
+      if (nearby.kind === "collectible") {
+        if (game.save.collectItem(nearby.itemId, 10)) {
+          options.onHint("Star collected. 10 XP earned.");
+          dispatchProgress();
+        } else {
+          options.onHint("This star has already been collected.");
+        }
+        renderFrame(window.performance.now());
+        return nearby;
+      }
+
+      if (nearby.kind === "exit") {
+        returnToHub();
+        options.onHint("Returned to the hub.");
+        return nearby;
+      }
+
+      var activeWorld = world.getCurrentWorld();
       pause();
-      options.onGate(nearby);
+      options.onInteraction(activeWorld, nearby);
       return nearby;
     }
 
@@ -174,7 +217,7 @@
     });
 
     canvas.addEventListener("focus", function () {
-      options.onHint("Use WASD or arrow keys to move. Press Space or E near a gate to interact.");
+      options.onHint("Use WASD or arrow keys to move. Press Space or E near an object to interact.");
     });
 
     document.addEventListener("visibilitychange", function () {
@@ -216,10 +259,13 @@
       resume: resume,
       stop: stop,
       resetPlayer: resetPlayer,
+      returnToHub: returnToHub,
       interact: interact,
       draw: function () { renderFrame(window.performance.now()); },
       resize: resize,
-      getNearbyWorld: world.nearbyWorld
+      getNearbyInteraction: nearbyInteraction,
+      getCurrentWorld: world.getCurrentWorld,
+      getCurrentWorldId: world.getCurrentWorldId
     };
   }
 

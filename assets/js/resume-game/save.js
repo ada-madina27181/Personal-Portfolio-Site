@@ -140,14 +140,11 @@
   function completeChallenge(challengeId, xpValue) {
     var challenge = config.challenges.find(function (item) { return item.id === challengeId; });
 
-    if (!challenge || !addId(
-      "completedChallengeIds",
-      challengeId,
-      config.challenges.map(function (item) { return item.id; })
-    )) {
+    if (!challenge || progress.completedChallengeIds.indexOf(challengeId) !== -1) {
       return false;
     }
 
+    progress.completedChallengeIds.push(challengeId);
     if (typeof xpValue === "number" && Number.isFinite(xpValue) && xpValue > 0) {
       progress.xp += Math.floor(xpValue);
     }
@@ -155,26 +152,27 @@
     var world = config.worlds.find(function (item) { return item.id === challenge.worldId; });
     if (world && world.challengeIds.every(function (id) {
       return progress.completedChallengeIds.indexOf(id) !== -1;
-    })) {
-      exploreWorld(world.id);
-      addId(
-        "badgeIds",
-        world.badgeId,
-        config.worlds.map(function (item) { return item.badgeId; })
-      );
-    } else {
-      persist();
+    }) && progress.badgeIds.indexOf(world.badgeId) === -1) {
+      progress.badgeIds.push(world.badgeId);
     }
 
+    persist();
     return true;
   }
 
-  function collectItem(itemId) {
-    return addId(
-      "collectedItemIds",
-      itemId,
-      config.collectibles.map(function (item) { return item.id; })
-    );
+  function collectItem(itemId, xpValue) {
+    var allowedIds = config.collectibles.map(function (item) { return item.id; });
+    if (typeof itemId !== "string" || allowedIds.indexOf(itemId) === -1 ||
+      progress.collectedItemIds.indexOf(itemId) !== -1) {
+      return false;
+    }
+
+    progress.collectedItemIds.push(itemId);
+    if (typeof xpValue === "number" && Number.isFinite(xpValue) && xpValue > 0) {
+      progress.xp += Math.floor(xpValue);
+    }
+    persist();
+    return true;
   }
 
   function reset() {
