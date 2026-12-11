@@ -35,6 +35,7 @@
         yellow: styles.getPropertyValue("--color-yellow").trim(),
         text: styles.getPropertyValue("--color-text").trim(),
         font: window.getComputedStyle(document.body).fontFamily,
+        displayFont: styles.getPropertyValue("--font-display").trim(),
         path: styles.getPropertyValue("--color-orbit").trim(),
         glow: styles.getPropertyValue("--color-sparkle-glow").trim(),
         gateFill: styles.getPropertyValue("--color-section-surface").trim(),
@@ -241,6 +242,12 @@
       attributes: true,
       attributeFilter: ["data-theme"]
     });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        renderFrame(window.performance.now());
+      });
+    }
 
     if (reducedMotion.addEventListener) {
       reducedMotion.addEventListener("change", function () {

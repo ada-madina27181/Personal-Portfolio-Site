@@ -288,11 +288,11 @@
         context.stroke();
         context.shadowBlur = 0;
         context.fillStyle = colors.text;
-        context.font = "700 20px " + colors.font;
+        context.font = "italic 500 26px " + colors.displayFont;
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.fillText(explored ? "✓" : world.title.charAt(0), 0, 1);
-        context.font = "600 12px " + colors.font;
+        context.font = "500 12px " + colors.font;
         var words = world.title.split(" ");
         var split = words.length > 2 ? 1 : Math.max(1, words.length - 1);
         context.fillText(words.slice(0, split).join(" "), 0, -68);
@@ -372,7 +372,7 @@
       if (world.id === "education-kingdom") {
         drawBuilding(context, 395, 180, 170, 125, colors, true);
         context.fillStyle = colors.text;
-        context.font = "600 13px sans-serif";
+        context.font = "500 13px " + colors.font;
         context.textAlign = "center";
         context.fillText("ADA University", 480, 330);
         context.fillStyle = colors.card;
@@ -512,7 +512,7 @@
       }
 
       context.fillStyle = colors.text;
-      context.font = "700 " + 12 / scale + "px " + colors.font;
+      context.font = "500 " + 12 / scale + "px " + colors.font;
       context.textAlign = "center";
       context.textBaseline = "top";
       context.fillText(item.label, 0, radius + 7);

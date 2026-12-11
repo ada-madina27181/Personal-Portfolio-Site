@@ -7,8 +7,8 @@
 .resume-game__resume-section > h3 {
   margin-bottom: 0.8rem;
   color: var(--color-nav-active);
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 1.45rem;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
 }
 
 .resume-game__resume-card {
@@ -25,13 +25,13 @@
 
 .resume-game__resume-card h4 {
   margin: 0 0 0.35rem;
-  font-size: 1.05rem;
+  font-size: 1.3rem;
 }
 
 .resume-game__resume-meta {
   margin: 0.2rem 0;
   color: var(--color-text);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .resume-game__resume-description {
@@ -49,7 +49,7 @@
   align-items: center;
   margin-top: 0.6rem;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   text-underline-offset: 0.2em;
 }
 
@@ -106,7 +106,7 @@
   grid-template-columns: 2rem minmax(0, 1fr);
   align-items: center;
   gap: 0.35rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .education-world__step-controls,
@@ -124,7 +124,7 @@
   background: var(--color-section-surface);
   color: var(--color-text);
   font: inherit;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   cursor: pointer;
 }
 
@@ -140,7 +140,7 @@
 .education-world__feedback {
   margin: 0.75rem 0 0;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .education-world__discovery {
@@ -150,8 +150,8 @@
 }
 
 .education-world__discovery-title {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
 }
 
 .education-world__card {
@@ -163,7 +163,7 @@
 
 .education-world__card h5 {
   margin-bottom: 0.35rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .education-world__card ul {
@@ -312,7 +312,7 @@
 }
 
 .experience-world__match-label {
-  font-weight: 750;
+  font-weight: var(--weight-ui-strong);
 }
 
 .experience-world__select {
@@ -346,7 +346,7 @@
   min-height: 1.7em;
   margin: 0.75rem 0 0;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .experience-world__discovery {
@@ -365,13 +365,13 @@
 
 .experience-world__card h5 {
   margin-bottom: 0.35rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .experience-world__meta {
   margin-bottom: 0.35rem;
   color: var(--color-nav-active);
-  font-weight: 750;
+  font-weight: var(--weight-ui-strong);
 }
 
 .experience-world__description {
@@ -552,7 +552,7 @@
 }
 
 .volunteering-world__match-label {
-  font-weight: 750;
+  font-weight: var(--weight-ui-strong);
   overflow-wrap: anywhere;
 }
 
@@ -589,7 +589,7 @@
   min-height: 1.7em;
   margin: 0.75rem 0 0;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .volunteering-world__discovery {
@@ -614,13 +614,13 @@
 
 .volunteering-world__card h5 {
   margin-bottom: 0.35rem;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .volunteering-world__meta {
   margin-bottom: 0.35rem;
   color: var(--color-nav-active);
-  font-weight: 750;
+  font-weight: var(--weight-ui-strong);
 }
 
 .volunteering-world__status {
@@ -631,7 +631,7 @@
   border-radius: 999px;
   color: var(--color-text);
   font-size: 0.8rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .volunteering-world__description {
@@ -693,7 +693,7 @@
   background: var(--color-page);
   color: var(--color-text);
   font: inherit;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   cursor: pointer;
 }
 
@@ -716,7 +716,7 @@
   min-height: 1.6em;
   margin: 0;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .project-world__sequence {
@@ -728,7 +728,7 @@
 
 .project-world__sequence-label,
 .skills-world__match-label {
-  font-weight: 750;
+  font-weight: var(--weight-ui-strong);
 }
 
 .project-world__select,
@@ -763,7 +763,7 @@
   background: var(--color-page);
   color: var(--color-text);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   text-align: center;
 }
 
@@ -799,8 +799,8 @@
 .project-world__card h4,
 .skills-world__card h4 {
   margin: 0 0 0.5rem;
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
 }
 
 .project-world__description {
@@ -813,7 +813,7 @@
   align-items: center;
   margin-top: 0.6rem;
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   text-underline-offset: 0.2em;
 }
 
