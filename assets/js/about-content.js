@@ -69,6 +69,21 @@
     target.textContent = requireText(text, name);
   }
 
+  // Same text as setText, but the last word is set in the italic accent style.
+  function setHeading(target, text, name) {
+    var words = requireText(text, name).split(" ");
+    var lastWord = words.pop();
+    var accent = document.createElement("span");
+
+    target.textContent = "";
+    if (words.length) {
+      target.appendChild(document.createTextNode(words.join(" ") + " "));
+    }
+    accent.className = "type-accent";
+    accent.textContent = lastWord;
+    target.appendChild(accent);
+  }
+
   function createIcon(name, className) {
     var paths = iconPaths[name];
     if (!paths) {
@@ -126,7 +141,7 @@
 
     iconTarget.appendChild(createIcon(data.icon, "about-drive__icon"));
     arrow.appendChild(createIcon("arrow", "about-drive__arrow-icon"));
-    setText(heading, data.heading, "What Drives Me heading");
+    setHeading(heading, data.heading, "What Drives Me heading");
     setText(copy, data.text, "What Drives Me");
   }
 
@@ -141,7 +156,7 @@
       throw new Error("Beyond Academics content targets or data are missing.");
     }
 
-    setText(heading, data.heading, "Beyond Academics heading");
+    setHeading(heading, data.heading, "Beyond Academics heading");
     setText(copy, data.text, "Beyond Academics");
     iconTarget.appendChild(createIcon("flower", "about-interests__icon"));
 
@@ -199,7 +214,7 @@
       throw new Error("What Matters to Me content targets or data are missing.");
     }
 
-    setText(heading, data.heading, "What Matters to Me heading");
+    setHeading(heading, data.heading, "What Matters to Me heading");
 
     data.items.forEach(function (item) {
       if (!item || typeof item !== "object") {
@@ -234,7 +249,7 @@
       throw new Error("My Perspective on the Future content targets are missing.");
     }
 
-    setText(heading, data.heading, "My Perspective on the Future heading");
+    setHeading(heading, data.heading, "My Perspective on the Future heading");
     setText(copy, data.text, "My Perspective on the Future");
     setText(highlight, data.highlight, "future highlight");
     iconTarget.appendChild(createIcon("future", "about-future__icon"));

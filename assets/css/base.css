@@ -15,9 +15,15 @@ body {
   margin: 0;
   background: var(--atmosphere-base);
   color: var(--color-text);
-  font-family: "Nunito", "Segoe UI", sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
+  font-weight: var(--weight-body);
+  letter-spacing: var(--tracking-body);
   line-height: 1.7;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body::before,
@@ -217,22 +223,36 @@ p {
 
 h1,
 h2,
-h3 {
+h3,
+h4,
+h5 {
   color: var(--color-text);
-  font-family: "DM Serif Display", Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: var(--font-display);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
   line-height: 1.15;
 }
 
 h1 {
   margin-bottom: 1.25rem;
-  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-size: clamp(2.9rem, 8vw, 5rem);
+  font-weight: var(--weight-display-light);
+  letter-spacing: var(--tracking-display-large);
+  line-height: 1.1;
 }
 
 h2 {
   margin-bottom: 0.75rem;
-  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  font-size: clamp(1.95rem, 4.2vw, 2.6rem);
+}
+
+h3 {
+  font-weight: var(--weight-display-strong);
+}
+
+h4,
+h5 {
+  font-weight: var(--weight-display-strong);
 }
 
 p {

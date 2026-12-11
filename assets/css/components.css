@@ -1,9 +1,9 @@
 .eyebrow {
   margin-bottom: 0.65rem;
   color: var(--color-text);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: var(--weight-ui-strong);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -19,7 +19,8 @@
   padding: 0.65rem 1.15rem;
   border: 2px solid var(--color-control-border);
   border-radius: 999px;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
+  letter-spacing: var(--tracking-ui);
   text-align: center;
   text-decoration: none;
   box-shadow: 0 0.55rem 1.2rem rgba(51, 35, 53, 0.12), inset 0 1px 0 var(--color-glass-highlight);
@@ -60,7 +61,8 @@
 
 .text-link {
   padding: 0.6rem 0.25rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
+  letter-spacing: var(--tracking-ui);
   transition: color 220ms ease, transform 220ms ease;
 }
 
@@ -79,7 +81,8 @@
   border-radius: 999px;
   background: linear-gradient(135deg, var(--color-page), var(--color-section));
   color: var(--color-text);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
+  letter-spacing: var(--tracking-ui);
   text-decoration: none;
   box-shadow: 0 0.45rem 1rem rgba(51, 35, 53, 0.08), inset 0 1px 0 var(--color-glass-highlight);
   transition: background 240ms ease, box-shadow 240ms ease, transform 240ms ease;
@@ -115,7 +118,8 @@
   background: var(--color-nav-surface);
   backdrop-filter: blur(12px);
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-ui);
   box-shadow: 0 0.55rem 1.25rem rgba(51, 35, 53, 0.13);
 }
 
@@ -159,7 +163,7 @@
 
 .content-card__entry h3 {
   margin-bottom: 0.45rem;
-  font-size: 1.2rem;
+  font-size: 1.45rem;
 }
 
 .content-card__entry > :last-child {
@@ -263,7 +267,7 @@
   place-items: center;
   background: var(--color-section-surface);
   color: var(--color-text);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
 }
 
 .project-card__video-fallback:focus-visible {
@@ -276,7 +280,7 @@
 }
 
 .project-card__body h2 {
-  font-size: 1.8rem;
+  font-size: 2.1rem;
 }
 
 @media (min-width: 640px) {

@@ -125,7 +125,8 @@
   box-shadow: var(--shadow-soft), inset 0 1px 0 var(--color-glass-highlight);
   backdrop-filter: blur(12px);
   font-size: 0.875rem;
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
+  letter-spacing: var(--tracking-ui);
   line-height: 1.35;
   text-align: center;
   transform: translateX(-50%);
@@ -139,7 +140,8 @@
   margin-top: 1rem;
   color: var(--color-text);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-ui);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;
 }
@@ -198,6 +200,7 @@
 
 .universe-preview h2 {
   max-width: 34rem;
+  letter-spacing: 0.03em;
 }
 
 .contact-placeholder {

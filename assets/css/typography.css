@@ -1,0 +1,38 @@
+/*
+  Typography system
+  -----------------
+  Display / headings : Cormorant Garamond (light, with italic accents)
+  Body / interface   : DM Sans (light to regular)
+
+  Every font family, weight and letter-spacing used by the site is defined
+  here as a token, so the whole look can be adjusted from this one file.
+  The fonts themselves are loaded in each page's <head> from Google Fonts.
+*/
+
+:root {
+  /* Families */
+  --font-display: "Cormorant Garamond", "Cormorant", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+
+  /* Weights: kept thin on purpose. Small text gets a touch more weight so it stays legible. */
+  --weight-display-light: 300;
+  --weight-display: 400;
+  --weight-display-strong: 500;
+  --weight-body: 350;
+  --weight-ui: 400;
+  --weight-ui-strong: 500;
+
+  /* Letter-spacing */
+  --tracking-display-large: -0.005em;
+  --tracking-display: 0.01em;
+  --tracking-body: 0.012em;
+  --tracking-ui: 0.05em;
+  --tracking-label: 0.2em;
+}
+
+/* Selected words inside headings are set in graceful italics. */
+.type-accent {
+  font-style: italic;
+  font-weight: inherit;
+  letter-spacing: 0;
+}

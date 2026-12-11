@@ -36,7 +36,7 @@
   justify-content: center;
   order: 1;
   color: var(--color-text);
-  font-family: "DM Serif Display", Georgia, serif;
+  font-family: var(--font-display);
   text-decoration: none;
   transition: transform 260ms ease, color 260ms ease;
 }
@@ -47,8 +47,9 @@
 }
 
 .brand__monogram {
-  font-size: 2rem;
+  font-size: 2.35rem;
   font-style: italic;
+  font-weight: var(--weight-display);
   line-height: 1;
 }
 
@@ -110,7 +111,8 @@
   justify-content: center;
   padding: 0.55rem 0.85rem 0.8rem;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-ui);
   text-decoration: none;
   transition: color 220ms ease, background-color 220ms ease, transform 220ms ease;
 }
@@ -123,7 +125,7 @@
 .site-nav a[aria-current="page"] {
   background: var(--color-nav-hover);
   color: var(--color-nav-active);
-  font-weight: 800;
+  font-weight: var(--weight-ui-strong);
   text-decoration: underline;
   text-underline-offset: 0.35em;
   text-decoration-thickness: 0.08em;
@@ -152,7 +154,8 @@
   background: var(--color-nav-surface);
   color: var(--color-text);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-ui);
   box-shadow: 0 0.3rem 0.8rem rgba(51, 35, 53, 0.07), inset 0 1px 0 var(--color-glass-highlight);
   transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
@@ -225,6 +228,11 @@
 .footer-inner > p {
   width: 100%;
   margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display);
 }
 
 .footer-nav {
@@ -249,7 +257,8 @@
   align-items: center;
   justify-content: center;
   color: var(--color-text);
-  font-weight: 700;
+  font-weight: var(--weight-ui);
+  letter-spacing: var(--tracking-ui);
   transition: color 220ms ease, transform 220ms ease;
 }
 
