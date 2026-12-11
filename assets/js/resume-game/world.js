@@ -223,7 +223,7 @@
       context.restore();
     }
 
-    function drawHub(context, colors, time, reducedMotion, progress) {
+    function drawHub(context, colors, time, reducedMotion, progress, scale) {
       var map = config.hub;
       var background = context.createLinearGradient(0, 0, map.width, map.height);
       background.addColorStop(0, colors.page);
@@ -292,11 +292,14 @@
         context.textAlign = "center";
         context.textBaseline = "middle";
         context.fillText(explored ? "✓" : world.title.charAt(0), 0, 1);
-        context.font = "500 12px " + colors.font;
+        // The hub is shrunk to fit small screens, so grow the labels to stay readable (12px at full size).
+        var labelSize = Math.min(22, Math.max(12, 10 / scale));
+        var lowerLabelY = -54 - (labelSize - 12) * 0.5;
+        context.font = "500 " + labelSize + "px " + colors.font;
         var words = world.title.split(" ");
         var split = words.length > 2 ? 1 : Math.max(1, words.length - 1);
-        context.fillText(words.slice(0, split).join(" "), 0, -68);
-        context.fillText(words.slice(split).join(" "), 0, -54);
+        context.fillText(words.slice(0, split).join(" "), 0, lowerLabelY - labelSize * 1.17);
+        context.fillText(words.slice(split).join(" "), 0, lowerLabelY);
         context.restore();
       });
     }
@@ -570,7 +573,7 @@
       context.translate(-camera.x, -camera.y);
 
       if (!currentWorldId) {
-        drawHub(context, colors, time, reducedMotion, progress);
+        drawHub(context, colors, time, reducedMotion, progress, scale);
       } else {
         drawWorldBackdrop(context, map, colors, time, reducedMotion);
         drawWorldSet(context, map, colors, time, reducedMotion);
