@@ -174,6 +174,13 @@
       }
 
       if (nearby.kind === "gate") {
+        if (!game.save.isWorldUnlocked(nearby.worldId)) {
+          var previous = config.worlds[config.worlds.findIndex(function (item) {
+            return item.id === nearby.worldId;
+          }) - 1];
+          options.onHint("Locked. Complete " + previous.title + " first.");
+          return nearby;
+        }
         var enteredWorld = world.enterWorld(nearby.worldId);
         game.save.exploreWorld(enteredWorld.id);
         options.onWorldChange(enteredWorld, null);

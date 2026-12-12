@@ -119,6 +119,10 @@
 
     actions.appendChild(check);
     actions.appendChild(hint);
+    game.addShowAnswers(actions, feedback, function () {
+      return education.slice().sort(function (a, b) { return a.order - b.order; })
+        .map(function (item, index) { return (index + 1) + ". " + item.title; }).join("\n");
+    });
     challenge.appendChild(list);
     challenge.appendChild(actions);
     challenge.appendChild(feedback);

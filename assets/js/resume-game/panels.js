@@ -3,6 +3,19 @@
 
   var game = window.resumeGame = window.resumeGame || {};
 
+  // Adds a "Show Answers" button to a quiz; clicking it prints the correct answers in the feedback line.
+  game.addShowAnswers = function (parent, feedback, getAnswers) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "button button--secondary";
+    button.textContent = "Show Answers";
+    button.addEventListener("click", function () {
+      feedback.style.whiteSpace = "pre-line";
+      feedback.textContent = "Correct answers:\n" + getAnswers();
+    });
+    parent.appendChild(button);
+  };
+
   function create(root, canvas, quickResume, announce) {
     var pauseDialog = root.querySelector('[data-game-dialog="pause"]');
     var quickResumeDialog = root.querySelector('[data-game-dialog="quick-resume"]');

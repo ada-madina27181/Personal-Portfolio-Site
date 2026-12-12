@@ -175,6 +175,12 @@
     return true;
   }
 
+  // A world is unlocked when the world before it has its badge (all its challenges done).
+  function isWorldUnlocked(worldId) {
+    var index = config.worlds.findIndex(function (item) { return item.id === worldId; });
+    return index < 1 || progress.badgeIds.indexOf(config.worlds[index - 1].badgeId) !== -1;
+  }
+
   function reset() {
     progress = createEmptyProgress();
     try {
@@ -200,6 +206,7 @@
       }
     },
     exploreWorld: exploreWorld,
+    isWorldUnlocked: isWorldUnlocked,
     completeChallenge: completeChallenge,
     collectItem: collectItem,
     reset: reset

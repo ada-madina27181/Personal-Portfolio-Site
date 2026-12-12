@@ -71,6 +71,11 @@
     hint.disabled = completed;
     actions.appendChild(check);
     actions.appendChild(hint);
+    game.addShowAnswers(actions, feedback, function () {
+      return challenge.matches.map(function (match) {
+        return match.situation + " → " + match.item;
+      }).join("\n");
+    });
 
     if (completed) {
       feedback.textContent = "Challenge complete.";

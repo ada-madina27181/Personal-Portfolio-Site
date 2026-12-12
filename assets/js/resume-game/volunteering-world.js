@@ -108,6 +108,11 @@
     hint.disabled = completed;
     actions.appendChild(check);
     actions.appendChild(hint);
+    game.addShowAnswers(actions, feedback, function () {
+      return matches.map(function (match) {
+        return match.label + " → " + entriesById[match.entryId].title;
+      }).join("\n");
+    });
     challenge.appendChild(actions);
     challenge.appendChild(feedback);
     if (completed) {

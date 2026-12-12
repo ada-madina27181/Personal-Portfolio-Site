@@ -49,6 +49,11 @@
     hint.type = "button";
     actions.appendChild(check);
     actions.appendChild(hint);
+    game.addShowAnswers(actions, feedback, function () {
+      return challenge.rounds.map(function (round) {
+        return round.gate + ": inputs " + round.inputs.join(", ") + " → output " + round.targetOutput;
+      }).join("\n");
+    });
 
     function renderRound() {
       var round = challenge.rounds[roundIndex];
@@ -165,6 +170,9 @@
     hint.disabled = completed;
     actions.appendChild(check);
     actions.appendChild(hint);
+    game.addShowAnswers(actions, feedback, function () {
+      return challenge.steps.map(function (step, index) { return (index + 1) + ". " + step; }).join("\n");
+    });
     if (completed) {
       feedback.textContent = "Challenge complete.";
     }
@@ -317,6 +325,7 @@
     section.appendChild(controls);
     section.appendChild(hint);
     section.appendChild(check);
+    game.addShowAnswers(section, feedback, function () { return challenge.route.join(", "); });
     section.appendChild(feedback);
     renderGrid();
     container.appendChild(section);

@@ -120,7 +120,9 @@
     }
 
     if (target.kind === "gate") {
-      questText.textContent = "Near " + target.label + ". Press E or Space to enter.";
+      questText.textContent = "Near " + target.label + (game.save.isWorldUnlocked(target.worldId)
+        ? ". Press E or Space to enter."
+        : ". Locked until the previous world is completed.");
       announce(target.label + " is nearby.");
     } else {
       questText.textContent = "Near " + target.label + ". Press E or Space to interact.";

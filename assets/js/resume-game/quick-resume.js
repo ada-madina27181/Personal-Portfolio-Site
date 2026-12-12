@@ -76,6 +76,9 @@
       container.replaceChildren();
 
       config.worlds.forEach(function (world) {
+        if (!game.save.isWorldUnlocked(world.id)) {
+          return;
+        }
         var section = element("section", "resume-game__resume-section");
         section.appendChild(element("h3", "", world.title));
 
