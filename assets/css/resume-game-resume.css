@@ -145,6 +145,7 @@
 
 .education-world__discovery {
   display: grid;
+  grid-column: 1 / -1;
   align-content: start;
   gap: 0.65rem;
 }
@@ -351,6 +352,7 @@
 
 .experience-world__discovery {
   display: grid;
+  grid-column: 1 / -1;
   align-content: start;
   gap: 0.65rem;
 }
