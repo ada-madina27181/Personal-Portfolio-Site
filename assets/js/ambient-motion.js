@@ -75,6 +75,10 @@
     flight.style.setProperty("--flight-size", settings.size);
     flight.style.setProperty("--flight-duration", settings.duration);
     flight.style.setProperty("--flight-delay", settings.delay);
+    flight.style.setProperty("--flight-path", settings.path);
+    flight.style.setProperty("--flight-opacity", settings.opacity);
+    flight.style.setProperty("--flap-duration", settings.flap);
+    flight.style.setProperty("--sway-duration", settings.sway);
     flight.innerHTML =
       '<svg viewBox="0 0 64 48" aria-hidden="true" focusable="false">' +
       '  <g class="butterfly-wing butterfly-wing--left">' +
@@ -107,10 +111,13 @@
     }
 
     var butterflies = [
-      { top: "19%", size: "3.6rem", duration: "38s", delay: "-17s", upper: "#BDA8D7", lower: "#E8CADF" },
-      { top: "39%", size: "3rem", duration: "43s", delay: "-29s", upper: "#DDA8B8", lower: "#F4D6CB" },
-      { top: "63%", size: "3.8rem", duration: "41s", delay: "-8s", upper: "#C3B0DC", lower: "#E7C5D1" },
-      { top: "79%", size: "2.8rem", duration: "35s", delay: "-23s", upper: "#D1ADC4", lower: "#F2D8C8" }
+      { top: "19%", size: "3.6rem", duration: "38s", delay: "-17s", path: "butterfly-cross", opacity: "0.62", flap: "640ms", sway: "6s", upper: "#BDA8D7", lower: "#E8CADF" },
+      { top: "39%", size: "3rem", duration: "43s", delay: "-29s", path: "butterfly-cross-rev", opacity: "0.62", flap: "560ms", sway: "5.2s", upper: "#DDA8B8", lower: "#F4D6CB" },
+      { top: "63%", size: "3.8rem", duration: "41s", delay: "-8s", path: "butterfly-drift", opacity: "0.62", flap: "720ms", sway: "7s", upper: "#C3B0DC", lower: "#E7C5D1" },
+      { top: "79%", size: "2.8rem", duration: "35s", delay: "-23s", path: "butterfly-cross-rev-b", opacity: "0.62", flap: "540ms", sway: "4.8s", upper: "#D1ADC4", lower: "#F2D8C8" },
+      { top: "8%", size: "1.9rem", duration: "52s", delay: "-11s", path: "butterfly-drift", opacity: "0.5", flap: "480ms", sway: "4.4s", upper: "#CDBBE3", lower: "#F0D3DC" },
+      { top: "52%", size: "2.2rem", duration: "47s", delay: "-36s", path: "butterfly-cross-rev-b", opacity: "0.5", flap: "520ms", sway: "5.5s", upper: "#E3B7C2", lower: "#F7DDD0" },
+      { top: "90%", size: "1.7rem", duration: "58s", delay: "-20s", path: "butterfly-cross", opacity: "0.45", flap: "460ms", sway: "4.2s", upper: "#C8B4D9", lower: "#EBCFD9" }
     ];
     var index;
 
