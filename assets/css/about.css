@@ -179,6 +179,31 @@
   line-height: 1.45;
 }
 
+/* Dark mode: bright text on a soft glass panel so the message stands out */
+:root[data-theme="dark"] .about-introduction__highlight {
+  position: relative;
+  padding: 1.35rem 1.5rem 1.35rem 3.4rem;
+  border: 1px solid rgba(229, 197, 208, 0.28);
+  border-left: 3px solid var(--color-yellow);
+  background: linear-gradient(135deg, rgba(196, 178, 208, 0.2), rgba(208, 166, 183, 0.09) 60%, rgba(217, 192, 142, 0.07));
+  box-shadow: 0 0 2rem rgba(196, 178, 208, 0.16), inset 0 1px 0 rgba(245, 236, 231, 0.08);
+  color: var(--color-text);
+  text-shadow: 0 0 1.2rem rgba(229, 197, 208, 0.35);
+}
+
+:root[data-theme="dark"] .about-introduction__highlight::before {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.95rem;
+  color: var(--color-yellow);
+  content: "\201C";
+  font-size: 3.4rem;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0.9;
+  text-shadow: 0 0 1rem rgba(217, 192, 142, 0.55);
+}
+
 .about-introduction__underline {
   display: block;
   width: min(10rem, 48%);
