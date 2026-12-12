@@ -123,6 +123,7 @@
     var fallback = getTarget("[data-about-portrait-fallback]", "portrait fallback");
 
     setText(copy, data.text, "introduction");
+    setText(getTarget("[data-about-intro-highlight]", "introduction highlight"), data.highlight, "introduction highlight");
     image.alt = requireText(data.portraitAlt, "portrait alt text");
     showFallback(image, fallback);
     image.src = requireText(data.portraitSrc, "portrait path");

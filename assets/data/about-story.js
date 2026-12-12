@@ -1,6 +1,7 @@
 window.portfolioContent = window.portfolioContent || {};
 window.portfolioContent.aboutIntroduction = {
-  text: "I enjoy exploring new ideas, meeting different people, and finding new ways to grow. I am naturally curious and always interested in learning something new. I find inspiration in everyday experiences and enjoy being around people who encourage each other to grow.",
+  text: "I like discovering new things, meeting different people, and stepping outside my comfort zone. I'm always open to new experiences and different perspectives.",
+  highlight: "If you feel too comfortable where you are, maybe it's time to move on. Growth often begins when we challenge ourselves.",
   portraitSrc: "./assets/images/about-portrait-01.jpeg",
   portraitAlt: "Portrait of Madina Babayeva"
 };
