@@ -6,7 +6,25 @@
 }
 
 .home-hero__copy {
+  --hero-shadow-close: rgba(255, 250, 245, 0.8);
+  --hero-shadow-soft: rgba(141, 120, 161, 0.24);
+
   max-width: 38rem;
+}
+
+:root[data-theme="dark"] .home-hero__copy {
+  --hero-shadow-close: rgba(14, 8, 18, 0.55);
+  --hero-shadow-soft: rgba(8, 4, 12, 0.5);
+}
+
+.home-hero__copy .eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.home-hero__copy h1 {
+  margin-bottom: 1.6rem;
+  padding-block-end: 0.12em;
+  text-shadow: 0 0.04em 0.5rem var(--hero-shadow-soft);
 }
 
 .home-hero__name-sparkle {
@@ -20,14 +38,11 @@
 }
 
 .home-hero__copy .text-placeholder {
-  max-width: 34rem;
-  padding: 0.75rem 1rem;
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0 0.9rem 0.9rem 0;
-  background: var(--color-section-surface);
-  box-shadow: 0.75rem 0.75rem 2rem rgba(51, 35, 53, 0.07), inset 0 1px 0 var(--color-glass-highlight);
-  backdrop-filter: blur(10px);
-  line-height: 1.7;
+  max-width: 33rem;
+  margin-bottom: 0;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  text-shadow: 0 1px 1px var(--hero-shadow-close), 0 0.3rem 1.5rem var(--hero-shadow-soft);
 }
 
 .home-hero__visual {
@@ -137,7 +152,7 @@
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   color: var(--color-text);
   font-size: 0.9rem;
   font-weight: var(--weight-ui);
