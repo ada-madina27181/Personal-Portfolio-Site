@@ -120,6 +120,11 @@ window.portfolioContent.resumeGame = {
       zone: "education",
       title: "Education Kingdom",
       badgeId: "badge-education-kingdom",
+      gallery: [
+        { src: "./assets/images/game/education-1.jpg", alt: "Presenting a slide about Ebru, the traditional Turkish art of paper marbling" },
+        { src: "./assets/images/game/education-2.jpg", alt: "Studying on a laptop beside a large window on campus" },
+        { src: "./assets/images/game/education-3.jpg", alt: "A campus building lit up at night" }
+      ],
       gate: { x: 320, y: 105 },
       discoveryIds: [
         "education-secondary-school-no-39",
@@ -133,6 +138,11 @@ window.portfolioContent.resumeGame = {
       zone: "experience",
       title: "Experience World",
       badgeId: "badge-experience-world",
+      gallery: [
+        { src: "./assets/images/game/experience-1.jpg", alt: "Team members standing in front of an Organizational Behaviour presentation" },
+        { src: "./assets/images/game/experience-2.jpg", alt: "A mental health awareness table at a Student Success Community event" },
+        { src: "./assets/images/game/experience-3.jpg", alt: "Team members together at a café" }
+      ],
       gate: { x: 525, y: 160 },
       discoveryIds: [
         "experience-student-success-community",
@@ -146,6 +156,11 @@ window.portfolioContent.resumeGame = {
       zone: "volunteering",
       title: "Helping Hands Island",
       badgeId: "badge-helping-hands-island",
+      gallery: [
+        { src: "./assets/images/game/volunteering-1.jpg", alt: "Volunteers in purple jackets holding a hand-painted Marathon sign" },
+        { src: "./assets/images/game/volunteering-2.jpg", alt: "A large group of Baku Marathon volunteers in purple jackets and caps" },
+        { src: "./assets/images/game/volunteering-3.jpg", alt: "A group of volunteers wearing badges and lanyards at an event" }
+      ],
       gate: { x: 450, y: 350 },
       discoveryIds: [
         "volunteering-birge-addim",
@@ -160,6 +175,11 @@ window.portfolioContent.resumeGame = {
       zone: "projects",
       title: "Innovation Lab",
       badgeId: "badge-innovation-lab",
+      gallery: [
+        { src: "./assets/images/game/innovation-1.jpg", alt: "Writing Logic Gates on a whiteboard during the logic gates project" },
+        { src: "./assets/images/game/innovation-2.jpg", alt: "A selfie with students holding certificates after the Hour of AI session" },
+        { src: "./assets/images/game/innovation-3.jpg", alt: "A team programming a line-following robot" }
+      ],
       gate: { x: 190, y: 350 },
       discoveryIds: [
         "project-logic-gates",
@@ -177,6 +197,11 @@ window.portfolioContent.resumeGame = {
       zone: "skills",
       title: "Skills Galaxy",
       badgeId: "badge-skills-galaxy",
+      gallery: [
+        { src: "./assets/images/game/skills-1.jpg", alt: "A laptop showing code on a desk" },
+        { src: "./assets/images/game/skills-2.jpg", alt: "A laptop with graphs beside a notebook of formulas and a calculator" },
+        { src: "./assets/images/game/skills-3.jpg", alt: "Students discussing ideas around a table" }
+      ],
       gate: { x: 115, y: 160 },
       discoveryIds: [
         "skills-technical-skills",

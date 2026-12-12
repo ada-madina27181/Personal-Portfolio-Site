@@ -16,6 +16,23 @@
     parent.appendChild(button);
   };
 
+  // Adds the small photo gallery of a world (see "gallery" in the game data) to its details view.
+  game.addGallery = function (parent, worldId) {
+    var world = window.portfolioContent.resumeGame.worlds.find(function (item) {
+      return item.id === worldId;
+    });
+    var gallery = document.createElement("div");
+    gallery.className = "game-gallery";
+    ((world && world.gallery) || []).forEach(function (photo) {
+      var image = document.createElement("img");
+      image.src = photo.src;
+      image.alt = photo.alt;
+      image.loading = "lazy";
+      gallery.appendChild(image);
+    });
+    parent.appendChild(gallery);
+  };
+
   function create(root, canvas, quickResume, announce) {
     var pauseDialog = root.querySelector('[data-game-dialog="pause"]');
     var quickResumeDialog = root.querySelector('[data-game-dialog="quick-resume"]');

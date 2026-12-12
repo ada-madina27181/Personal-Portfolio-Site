@@ -177,6 +177,7 @@
       }
       discovery.appendChild(card);
     });
+    game.addGallery(discovery, "helping-hands-island");
 
     if (mode === "discovery") {
       layout.appendChild(discovery);

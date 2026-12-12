@@ -366,6 +366,7 @@
       }
       list.appendChild(card);
     });
+    game.addGallery(list, "innovation-lab");
     container.appendChild(list);
   }
 

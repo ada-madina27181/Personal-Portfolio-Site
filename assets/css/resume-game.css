@@ -366,3 +366,22 @@
     animation: none;
   }
 }
+
+/* Small photo gallery shown in each world's details view */
+.game-gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.game-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-orbit);
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-soft);
+  object-fit: cover;
+}

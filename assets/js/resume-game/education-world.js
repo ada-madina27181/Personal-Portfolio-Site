@@ -176,6 +176,7 @@
       card.appendChild(listDetails);
       discovery.appendChild(card);
     });
+    game.addGallery(discovery, "education-kingdom");
 
     layout.appendChild(mode === "challenge" ? challenge : discovery);
     container.appendChild(layout);

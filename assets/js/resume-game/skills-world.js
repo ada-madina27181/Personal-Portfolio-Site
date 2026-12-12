@@ -134,6 +134,7 @@
       card.appendChild(items);
       list.appendChild(card);
     });
+    game.addGallery(list, "skills-galaxy");
     container.appendChild(list);
   }
 

@@ -179,6 +179,7 @@
       }
       discovery.appendChild(card);
     });
+    game.addGallery(discovery, "experience-world");
 
     if (mode === "discovery") {
       layout.appendChild(discovery);
