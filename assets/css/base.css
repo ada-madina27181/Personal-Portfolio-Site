@@ -424,10 +424,12 @@ button {
 
 @keyframes mote-float {
   0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
-  25% { opacity: 0.8; }
-  55% { transform: translate3d(var(--mote-drift), -3.5rem, 0) scale(1.15); opacity: 0.35; }
-  80% { opacity: 0.7; }
-  100% { transform: translate3d(calc(var(--mote-drift) * -0.5), -7rem, 0) scale(0.8); opacity: 0; }
+  18% { opacity: 0.85; }
+  34% { transform: translate3d(var(--mote-drift), -2.2rem, 0) scale(1.2); opacity: 0.3; }
+  52% { opacity: 0.9; }
+  70% { transform: translate3d(calc(var(--mote-drift) * -0.4), -4.6rem, 0) scale(0.95); opacity: 0.35; }
+  86% { opacity: 0.75; }
+  100% { transform: translate3d(calc(var(--mote-drift) * -0.8), -7.5rem, 0) scale(0.8); opacity: 0; }
 }
 
 @media (max-width: 640px) {
@@ -496,6 +498,24 @@ button {
   55% { transform: translate3d(57vw, 2.4rem, 0) rotate(-5deg) scale(1); }
   79% { transform: translate3d(88vw, -1.8rem, 0) rotate(7deg) scale(0.92); }
   100% { transform: translate3d(124vw, 1.4rem, 0) rotate(-4deg) scale(0.84); }
+}
+
+/* Right to left while sinking down the screen */
+@keyframes butterfly-descend {
+  0% { transform: translate3d(118vw, 0, 0) rotate(6deg) scale(0.86); }
+  22% { transform: translate3d(90vw, 7vh, 0) rotate(-7deg) scale(1); }
+  45% { transform: translate3d(58vw, 5vh, 0) rotate(5deg) scale(0.94); }
+  68% { transform: translate3d(28vw, 22vh, 0) rotate(-6deg) scale(1); }
+  100% { transform: translate3d(-22vw, 34vh, 0) rotate(4deg) scale(0.84); }
+}
+
+/* Left to right while rising up the screen */
+@keyframes butterfly-climb {
+  0% { transform: translate3d(-20vw, 0, 0) rotate(-5deg) scale(0.86); }
+  24% { transform: translate3d(18vw, -9vh, 0) rotate(7deg) scale(1); }
+  47% { transform: translate3d(44vw, -7vh, 0) rotate(-5deg) scale(0.94); }
+  72% { transform: translate3d(78vw, -26vh, 0) rotate(6deg) scale(1); }
+  100% { transform: translate3d(124vw, -38vh, 0) rotate(-4deg) scale(0.84); }
 }
 
 /* Small independent wobble layered on top of the flight path */
