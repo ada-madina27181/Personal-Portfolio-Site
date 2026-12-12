@@ -97,20 +97,49 @@
     return flight;
   }
 
+  function createMotes() {
+    var colors = ["#D3BEE9", "#F0C9C8", "#E3CC92", "#C9B5F0"];
+    var fragment = document.createDocumentFragment();
+    var index;
+
+    for (index = 0; index < 14; index += 1) {
+      var mote = document.createElement("span");
+      mote.className = "ambient-mote" + (index > 8 ? " ambient-mote--extra" : "");
+      mote.style.setProperty("--mote-x", (index * 37 + 11) % 97 + "%");
+      mote.style.setProperty("--mote-y", (index * 53 + 17) % 83 + 8 + "%");
+      mote.style.setProperty("--mote-size", 6 + (index * 5) % 15 + "px");
+      mote.style.setProperty("--mote-duration", 16 + (index * 7) % 13 + "s");
+      mote.style.setProperty("--mote-delay", "-" + (index * 5) % 17 + "s");
+      mote.style.setProperty("--mote-drift", (index % 2 ? 1 : -1) * (14 + (index * 11) % 30) + "px");
+      mote.style.setProperty("--mote-color", colors[index % colors.length]);
+      fragment.appendChild(mote);
+    }
+
+    return fragment;
+  }
+
+  function removeButterflyLayer() {
+    if (butterflyLayer && butterflyLayer.parentNode) {
+      butterflyLayer.parentNode.removeChild(butterflyLayer);
+    }
+    butterflyLayer = null;
+  }
+
   function ensureButterflies() {
-    if (!isLightTheme() || !motionIsAllowed()) {
-      if (butterflyLayer && butterflyLayer.parentNode) {
-        butterflyLayer.parentNode.removeChild(butterflyLayer);
-      }
-      butterflyLayer = null;
+    var theme = isLightTheme() ? "light" : "dark";
+
+    if (!motionIsAllowed()) {
+      removeButterflyLayer();
       return;
     }
 
-    if (butterflyLayer) {
+    if (butterflyLayer && butterflyLayer.getAttribute("data-flight-theme") === theme) {
       return;
     }
 
-    var butterflies = [
+    removeButterflyLayer();
+
+    var lightButterflies = [
       { top: "19%", size: "3.6rem", duration: "38s", delay: "-17s", path: "butterfly-cross", opacity: "0.62", flap: "640ms", sway: "6s", upper: "#BDA8D7", lower: "#E8CADF" },
       { top: "39%", size: "3rem", duration: "43s", delay: "-29s", path: "butterfly-cross-rev", opacity: "0.62", flap: "560ms", sway: "5.2s", upper: "#DDA8B8", lower: "#F4D6CB" },
       { top: "63%", size: "3.8rem", duration: "41s", delay: "-8s", path: "butterfly-drift", opacity: "0.62", flap: "720ms", sway: "7s", upper: "#C3B0DC", lower: "#E7C5D1" },
@@ -119,14 +148,25 @@
       { top: "52%", size: "2.2rem", duration: "47s", delay: "-36s", path: "butterfly-cross-rev-b", opacity: "0.5", flap: "520ms", sway: "5.5s", upper: "#E3B7C2", lower: "#F7DDD0" },
       { top: "90%", size: "1.7rem", duration: "58s", delay: "-20s", path: "butterfly-cross", opacity: "0.45", flap: "460ms", sway: "4.2s", upper: "#C8B4D9", lower: "#EBCFD9" }
     ];
+    var darkButterflies = [
+      { top: "24%", size: "3rem", duration: "62s", delay: "-21s", path: "butterfly-cross", opacity: "0.5", flap: "700ms", sway: "6.5s", upper: "#B8A1DD", lower: "#E3B8D4" },
+      { top: "58%", size: "2.4rem", duration: "70s", delay: "-44s", path: "butterfly-cross-rev", opacity: "0.42", flap: "620ms", sway: "5.4s", upper: "#D6A9C8", lower: "#F0CDBE" },
+      { top: "82%", size: "1.9rem", duration: "66s", delay: "-12s", path: "butterfly-drift", opacity: "0.38", flap: "560ms", sway: "4.6s", upper: "#A99BE0", lower: "#D9B6E6" }
+    ];
+    var butterflies = theme === "light" ? lightButterflies : darkButterflies;
     var index;
 
     butterflyLayer = document.createElement("div");
     butterflyLayer.className = "ambient-butterflies";
     butterflyLayer.setAttribute("aria-hidden", "true");
+    butterflyLayer.setAttribute("data-flight-theme", theme);
 
     for (index = 0; index < butterflies.length; index += 1) {
       butterflyLayer.appendChild(createButterfly(index, butterflies[index]));
+    }
+
+    if (theme === "dark") {
+      butterflyLayer.appendChild(createMotes());
     }
 
     body.appendChild(butterflyLayer);

@@ -347,7 +347,7 @@ button {
   transition: translate 1.8s ease-out;
 }
 
-:root[data-theme="light"] .ambient-butterflies {
+:root:is([data-theme="light"], [data-theme="dark"]) .ambient-butterflies {
   position: fixed;
   z-index: -1;
   inset: 0;
@@ -356,7 +356,7 @@ button {
   pointer-events: none;
 }
 
-:root[data-theme="light"] .butterfly-flight {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-flight {
   position: absolute;
   top: var(--flight-top);
   left: 0;
@@ -366,7 +366,7 @@ button {
   will-change: transform;
 }
 
-:root[data-theme="light"] .butterfly-flight svg {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-flight svg {
   display: block;
   width: 100%;
   overflow: visible;
@@ -374,26 +374,66 @@ button {
   animation: butterfly-sway var(--sway-duration, 5s) ease-in-out infinite;
 }
 
-:root[data-theme="light"] .butterfly-wing {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-wing {
   transform-box: view-box;
   transform-origin: 32px 22px;
   animation: butterfly-flap var(--flap-duration, 620ms) ease-in-out infinite alternate;
 }
 
-:root[data-theme="light"] .butterfly-wing--right {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-wing--right {
   animation-name: butterfly-flap-right;
   animation-delay: -160ms;
 }
 
-:root[data-theme="light"] .butterfly-body {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-body {
   fill: #6C5579;
 }
 
-:root[data-theme="light"] .butterfly-vein {
+:root:is([data-theme="light"], [data-theme="dark"]) .butterfly-vein {
   fill: none;
   stroke: rgba(255, 250, 245, 0.76);
   stroke-linecap: round;
   stroke-width: 0.75;
+}
+
+/* Dark mode: softly glowing butterflies and drifting light motes */
+:root[data-theme="dark"] .butterfly-flight svg {
+  filter: drop-shadow(0 0 0.7rem rgba(201, 176, 240, 0.5));
+}
+
+:root[data-theme="dark"] .butterfly-body {
+  fill: #E4D8F2;
+}
+
+:root[data-theme="dark"] .butterfly-flight svg > path:last-child {
+  stroke: #CDBBE0;
+}
+
+:root[data-theme="dark"] .ambient-mote {
+  position: absolute;
+  top: var(--mote-y);
+  left: var(--mote-x);
+  width: var(--mote-size);
+  height: var(--mote-size);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mote-color) 0 26%, transparent 70%);
+  opacity: 0;
+  animation: mote-float var(--mote-duration) ease-in-out var(--mote-delay) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mote-float {
+  0% { transform: translate3d(0, 0, 0) scale(0.7); opacity: 0; }
+  25% { opacity: 0.8; }
+  55% { transform: translate3d(var(--mote-drift), -3.5rem, 0) scale(1.15); opacity: 0.35; }
+  80% { opacity: 0.7; }
+  100% { transform: translate3d(calc(var(--mote-drift) * -0.5), -7rem, 0) scale(0.8); opacity: 0; }
+}
+
+@media (max-width: 640px) {
+  :root[data-theme="dark"] .ambient-mote--extra {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
@@ -578,6 +618,7 @@ button {
   }
 
   :root[data-theme="light"] .ambient-butterflies,
+  :root[data-theme="dark"] .ambient-butterflies,
   :root[data-theme="light"] .cinematic-veil,
   :root[data-theme="light"] .cinematic-particles {
     display: none;
