@@ -144,7 +144,12 @@
     }
 
     function renderInteraction(world, target) {
-      if (world.id === "education-kingdom" && game.educationWorld) {
+      if (target.kind === "locked") {
+        var message = document.createElement("p");
+        message.className = "resume-game__subtitle";
+        message.textContent = target.message;
+        worldContent.replaceChildren(message);
+      } else if (world.id === "education-kingdom" && game.educationWorld) {
         game.educationWorld.render(worldContent, target.kind);
       } else if (world.id === "experience-world" && game.experienceWorld) {
         game.experienceWorld.render(worldContent, target.kind);
@@ -169,8 +174,8 @@
       renderInteraction(world, target);
       interactionDialog.showModal();
       interactionDialog.querySelector('[data-game-action="close-gate"]').focus();
-      announce((target.kind === "challenge" ? "Challenge opened: " : "Discovery opened: ") +
-        (target.label || world.title) + ".");
+      announce((target.kind === "challenge" ? "Challenge opened: " : target.kind === "locked"
+        ? "Locked: " : "Discovery opened: ") + (target.label || world.title) + ".");
     }
 
     function closeInteraction() {

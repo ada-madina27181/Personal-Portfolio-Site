@@ -175,10 +175,15 @@
 
       if (nearby.kind === "gate") {
         if (!game.save.isWorldUnlocked(nearby.worldId)) {
-          var previous = config.worlds[config.worlds.findIndex(function (item) {
+          var lockedIndex = config.worlds.findIndex(function (item) {
             return item.id === nearby.worldId;
-          }) - 1];
-          options.onHint("Locked. Complete " + previous.title + " first.");
+          });
+          pause();
+          options.onInteraction(config.worlds[lockedIndex], {
+            kind: "locked",
+            label: config.worlds[lockedIndex].title + " is locked",
+            message: "Complete " + config.worlds[lockedIndex - 1].title + " first to unlock this world."
+          });
           return nearby;
         }
         var enteredWorld = world.enterWorld(nearby.worldId);
