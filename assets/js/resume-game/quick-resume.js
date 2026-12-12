@@ -44,6 +44,7 @@
       }
 
       appendList(card, entry.details);
+      game.appendScores(card, entry.scores);
 
       if (entry.videoUrl) {
         var video = element("a", "resume-game__video-link", entry.videoTitle);

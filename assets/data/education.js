@@ -22,8 +22,12 @@ window.portfolioContent.education = [
       "School of Information Technology and Engineering",
       "Major: Information Technology",
       "Started in 2025",
-      "State-funded education",
-      "University entrance score: 676"
+      "State-funded education"
+    ],
+    scores: [
+      ["Graduation exam", "295/300"],
+      ["Entrance exam", "381/400"],
+      ["Total admission score", "676/700"]
     ],
     order: 3
   }

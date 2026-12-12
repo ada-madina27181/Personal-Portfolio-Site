@@ -16,6 +16,23 @@
     parent.appendChild(button);
   };
 
+  // Adds an entry's admission scores (label + slightly bolder value) under its details.
+  game.appendScores = function (parent, scores) {
+    if (!scores) {
+      return;
+    }
+    var box = document.createElement("div");
+    box.className = "game-scores";
+    scores.forEach(function (score) {
+      var row = document.createElement("p");
+      var value = document.createElement("strong");
+      value.textContent = score[1];
+      row.append(score[0], value);
+      box.appendChild(row);
+    });
+    parent.appendChild(box);
+  };
+
   // Adds the small photo gallery of a world (see "gallery" in the game data) to its details view.
   game.addGallery = function (parent, worldId) {
     var world = window.portfolioContent.resumeGame.worlds.find(function (item) {

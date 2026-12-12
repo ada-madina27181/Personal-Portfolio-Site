@@ -174,6 +174,7 @@
         listDetails.appendChild(createElement("li", "", detail));
       });
       card.appendChild(listDetails);
+      game.appendScores(card, entry.scores);
       discovery.appendChild(card);
     });
     game.addGallery(discovery, "education-kingdom");
